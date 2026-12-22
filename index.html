@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
 <title>Evelynn's Card Gacha — Pull for the Demoness</title>
-<meta name="description" content="Cute pink & purple demoness trading card gacha! Collect Evelynn photo cards, insults, titles, mini-tasks, and rare SSR secrets." />
+<meta name="description" content="Cute pink & purple demoness trading card gacha! 36 collectible Evelynn cards—photo cards, chibis, insults, titles, mini-tasks, and ultra-rare SSR secrets." />
 
 <!-- Favicon (inline pink/purple heart star) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff9be5'/%3E%3Cstop offset='100%25' stop-color='%239b5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%231c052e'/%3E%3Cpath d='M32 50S13 38 13 24a10.5 10.5 0 0 1 19-6 10.5 10.5 0 0 1 19 6c0 14-19 26-19 26z' fill='url(%23g)'/%3E%3Ccircle cx='24' cy='21' r='3' fill='%23fff' opacity='.75'/%3E%3C/svg%3E" />
 
 <!-- Link Preview Meta Tags -->
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Evelynn's Card Gacha — 3 Free Pulls" />
-<meta property="og:description" content="Collect pink & purple demoness trading cards, insults, titles, tasks, and locked SSR secrets." />
+<meta property="og:title" content="Evelynn's Card Gacha — 36 Cards to Collect" />
+<meta property="og:description" content="Collect pink & purple demoness trading cards, chibis, insults, titles, tasks, and 1% ultra-rare SSR secrets." />
 <meta property="og:image" content="https://goddessevelynn.github.io/Demoness-Gateway/wallpaper2.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Evelynn's Card Gacha — 3 Free Pulls" />
-<meta name="twitter:description" content="Try your luck. 3 free pulls + 1 daily pull—good luck surviving what you roll." />
+<meta name="twitter:description" content="36 cards. 1% SSR rate. Good luck surviving what you roll." />
 <meta name="twitter:image" content="https://goddessevelynn.github.io/Demoness-Gateway/wallpaper2.png" />
 
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -81,7 +81,7 @@ body::before {
 .wrap {
   position: relative;
   z-index: 2;
-  width: min(920px, 92%);
+  width: min(940px, 92%);
   margin: 0 auto;
   padding-top: 22px;
 }
@@ -643,7 +643,7 @@ body::before {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .book-head h2 {
@@ -662,10 +662,41 @@ body::before {
   border: 1px solid rgba(255, 168, 232, 0.35);
 }
 
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.filter-btn {
+  cursor: pointer;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 168, 232, 0.3);
+  background: rgba(20, 4, 34, 0.48);
+  color: var(--muted);
+  transition: 0.18s ease;
+}
+
+.filter-btn:hover {
+  border-color: rgba(255, 168, 232, 0.65);
+  color: #fff;
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, #ff56b8, #9b4dff);
+  border-color: #ffe4f8;
+  color: #fff;
+}
+
 .book-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  gap: 12px;
 }
 
 .mini-card {
@@ -698,13 +729,8 @@ body::before {
     rgba(20, 4, 34, 0.6);
 }
 
-.mini-card.unlocked {
-  cursor: pointer;
-}
-
-.mini-card.unlocked:hover {
-  transform: translateY(-5px) scale(1.03);
-}
+.mini-card.unlocked { cursor: pointer; }
+.mini-card.unlocked:hover { transform: translateY(-5px) scale(1.03); }
 
 .mini-card.unlocked.r-C   { border-color: #d8b4fe; background: linear-gradient(155deg, #3c2159, #241038); }
 .mini-card.unlocked.r-R   { border-color: #ff9be5; background: linear-gradient(155deg, #6b1d65, #3b1048); }
@@ -734,8 +760,8 @@ body::before {
   display: block;
 }
 
-.mini-emoji { font-size: 2.3rem; }
-.mini-name  { font-size: 0.74rem; font-weight: 800; line-height: 1.2; text-align: center; }
+.mini-emoji { font-size: 2.2rem; }
+.mini-name  { font-size: 0.72rem; font-weight: 800; line-height: 1.2; text-align: center; }
 .mini-meta  { font-size: 0.62rem; font-weight: 900; letter-spacing: 0.06em; text-align: center; opacity: 0.82; }
 
 .mini-count {
@@ -751,7 +777,7 @@ body::before {
   color: #fff;
 }
 
-/* Modals (Paywall + Big Card Viewer) */
+/* Modals */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -829,7 +855,7 @@ body::before {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .tier {
@@ -864,6 +890,18 @@ body::before {
 .tier-pulls { font-family: 'Fredoka', sans-serif; font-size: 1rem; color: #fff; }
 .tier-price { font-size: 1.2rem; font-weight: 900; color: var(--pink); margin-top: 2px; }
 
+.perks-line {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--pink-soft);
+  background: rgba(255, 119, 209, 0.1);
+  border: 1px solid rgba(255, 168, 232, 0.28);
+  border-radius: 14px;
+  padding: 9px 12px;
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+
 .pay-links {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -890,53 +928,9 @@ body::before {
 .modal-note {
   font-size: 0.77rem;
   color: rgba(240, 201, 255, 0.82);
-  margin-bottom: 12px;
   line-height: 1.45;
 }
 
-.code-box {
-  display: flex;
-  gap: 8px;
-  padding-top: 12px;
-  border-top: 1px dashed rgba(255, 168, 232, 0.28);
-}
-
-.code-box input {
-  flex: 1;
-  min-width: 0;
-  padding: 10px 12px;
-  border-radius: 12px;
-  border: 1.5px solid rgba(255, 168, 232, 0.35);
-  background: rgba(16, 2, 28, 0.65);
-  color: #fff;
-  font-family: inherit;
-  font-weight: 700;
-  font-size: 0.85rem;
-  outline: none;
-}
-
-.code-box input::placeholder { color: rgba(240, 201, 255, 0.55); }
-.code-box button {
-  cursor: pointer;
-  padding: 10px 16px;
-  border-radius: 12px;
-  border: 1.5px solid rgba(255, 198, 238, 0.5);
-  background: rgba(255, 119, 209, 0.25);
-  color: #fff;
-  font-family: 'Fredoka', sans-serif;
-  font-weight: 600;
-  font-size: 0.85rem;
-}
-
-.code-msg {
-  margin-top: 8px;
-  font-size: 0.78rem;
-  font-weight: 800;
-  min-height: 1.1em;
-  color: var(--pink-soft);
-}
-
-/* Big Card Viewer Modal */
 .viewer-wrap {
   position: relative;
   display: flex;
@@ -983,7 +977,7 @@ footer a:hover { text-decoration: underline; }
 
   <section class="hero">
     <h1>Evelynn's Card Gacha</h1>
-    <p>Collect Evelynn photo cards, insults, titles, tasks & rare SSR secrets.</p>
+    <p>36 collectible cards. 1% SSR rate. Good luck surviving what you roll.</p>
   </section>
 
   <main class="machine">
@@ -1008,18 +1002,25 @@ footer a:hover { text-decoration: underline; }
 
     <div class="actions">
       <button class="pull-btn" id="pullBtn" type="button" onclick="handlePull()">SUMMON ×1</button>
-      <button class="buy-btn-mini" type="button" onclick="openPayModal(false)">Buy Pulls</button>
+      <button class="buy-btn-mini" type="button" onclick="openPayModal(false)">Buy Private Pulls</button>
     </div>
 
-    <div class="rates-line">
-      Rates: Common 55% • Rare 28% • Epic (SR) 13% • SSR 4% • +1 Free Pull Daily
+    <div class="rates-line" id="ratesLine">
+      Rates: Common 68% • Rare 23% • Epic (SR) 8% • SSR 1% • +1 Free Pull Daily
     </div>
   </main>
 
   <section class="book">
     <div class="book-head">
       <h2>Card Binder</h2>
-      <span class="book-progress" id="bookProgress">0 / 16 Collected</span>
+      <span class="book-progress" id="bookProgress">0 / 36 Collected</span>
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter-btn active" type="button" data-filter="ALL">All (36)</button>
+      <button class="filter-btn" type="button" data-filter="C">Common (18)</button>
+      <button class="filter-btn" type="button" data-filter="R">Rare (10)</button>
+      <button class="filter-btn" type="button" data-filter="SR">Epic SR (5)</button>
+      <button class="filter-btn" type="button" data-filter="SSR">SSR (3)</button>
     </div>
     <div class="book-grid" id="bookGrid"></div>
   </section>
@@ -1030,14 +1031,14 @@ footer a:hover { text-decoration: underline; }
   </footer>
 </div>
 
-<!-- Out of Pulls / Buy More Popup -->
+<!-- Out of Pulls / Private Paid Pulls Popup (Option B) -->
 <div class="modal-backdrop" id="payModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
     <button class="modal-close" type="button" onclick="closePayModal()" aria-label="Close">&times;</button>
     <div class="modal-emoji">💅</div>
     <h2 id="modalTitle">No more pulls, loser.</h2>
     <p class="modal-sub" id="modalSub">
-      Go buy more if you wanna keep playing. Wait for tomorrow's free pull—or stop being cheap.
+      Go buy more if you wanna keep playing. Wait for tomorrow's free pull—or pay for private exclusive rolls.
     </p>
     <div class="modal-timer" id="modalTimer" style="display:none;"></div>
 
@@ -1057,6 +1058,10 @@ footer a:hover { text-decoration: underline; }
       </div>
     </div>
 
+    <div class="perks-line">
+      ✨ Paid pulls are rolled privately by Evelynn—unseen HD photos, spicy sets & ultra-rare animated videos sent straight to your DMs!
+    </div>
+
     <div class="pay-links">
       <a class="pay-link primary" href="https://throne.com/goddessevelynnkelly/collections/my-pc" target="_blank" rel="noopener noreferrer">Pink PC Build (Throne) ↗</a>
       <a class="pay-link" href="https://throne.com/goddessevelynnkelly" target="_blank" rel="noopener noreferrer">Full Throne ↗</a>
@@ -1066,14 +1071,8 @@ footer a:hover { text-decoration: underline; }
     </div>
 
     <p class="modal-note">
-      Send your offering first, then DM your receipt on X to claim a bonus code (or claim any locked SSR prize)!
+      Send your offering first (leave payment notes blank!), then DM your receipt screenshot on X. Once confirmed, I'll roll your prize and send it privately.
     </p>
-
-    <div class="code-box">
-      <input id="codeInput" type="text" placeholder="Have a bonus code?" autocomplete="off" />
-      <button type="button" onclick="redeemCode()">Unlock</button>
-    </div>
-    <div class="code-msg" id="codeMsg"></div>
   </div>
 </div>
 
@@ -1087,53 +1086,71 @@ footer a:hover { text-decoration: underline; }
 
 <script>
 /* =====================================================================
-   EASY SETTINGS — Add your Evelynn pictures & edit cards right here!
-   To add a picture to ANY card, just add:  image: "your-file.png"
-   Make sure the image file is in the same GitHub folder as gacha.html.
-   Note: Keep paid/exclusive NSFW rewards OFF GitHub — send privately!
+   EASY SETTINGS — Edit drop rates & add Evelynn pictures right here!
+   To add a picture to ANY card, add:  image: "your-file.png",
+   Note: Keep paid/exclusive videos & NSFW OFF GitHub — send privately!
    ===================================================================== */
 const FREE_PULLS_START = 3;
 const DAILY_RESET_HOURS = 24; // +1 free pull every 24h when at 0
 
-const RARITY_WEIGHTS = { C: 55, R: 28, SR: 13, SSR: 4 };
-
-// Optional bonus codes you can DM to buyers (swap these for random codes!)
-const UNLOCK_CODES = {
-  "ABYSS1": 1,
-  "PINK3": 3,
-  "EVELYNN5": 5
+// Drop rates in % (want SSR even harder? Set SSR: 0.5 and C: 68.5!)
+const RARITY_WEIGHTS = {
+  C: 68,
+  R: 23,
+  SR: 8,
+  SSR: 1
 };
 
-// 16 Collectible Trading Cards (4 already linked to your Demoness-Gateway PNGs!)
+// 36 Collectible Trading Cards!
 const POOL = [
-  // COMMON (55%)
-  { id: "c1", num: "#01", rarity: "C", type: "INSULT", emoji: "🙄", title: "Pathetic.", desc: "You pulled just to get looked at like that? Embarrassing." },
-  { id: "c2", num: "#02", rarity: "C", type: "PHOTO", emoji: "🪦", image: "pixai-1940770273023134555.png", title: "Unimpressed Glance", desc: "She glanced at you once and already lost interest." },
-  { id: "c3", num: "#03", rarity: "C", type: "INSULT", emoji: "💨", title: "Sigh.", desc: "Cute pull. Still owe me for wasting my screen space." },
-  { id: "c4", num: "#04", rarity: "C", type: "INSULT", emoji: "🫧", title: "Air Tax", desc: "Every breath you take in her Garden costs extra." },
-  { id: "c5", num: "#05", rarity: "C", type: "INSULT", emoji: "🪱", title: "Try Again, Worm", desc: "Luck isn't on your side—and neither am I." },
+  // ================= COMMON (18 cards — 68%) =================
+  { id: "c1",  num: "#01", rarity: "C", type: "CHIBI",  emoji: "😈", image: "https://files.catbox.moe/dnl00s.jpg", title: "Smol Menace", desc: "Cute? Yes. Merciful? Never. Still owe her an offering." },
+  { id: "c2",  num: "#02", rarity: "C", type: "PHOTO",  emoji: "🪦", image: "https://files.catbox.moe/tntjn7.jpg", title: "Unimpressed Glance", desc: "She glanced at you once and already lost interest." },
+  { id: "c3",  num: "#03", rarity: "C", type: "INSULT", emoji: "🙄", title: "https://files.catbox.moe/dzmedo.jpg", title: "Pathetic.", desc: "You pulled just to get looked at like that? Embarrassing." },
+  { id: "c4",  num: "#04", rarity: "C", type: "INSULT", emoji: "💨", title: "https://files.catbox.moe/2oun3b.jpg", title: "Sigh.", desc: "Cute pull. Still owe me for wasting my screen space." },
+  { id: "c5",  num: "#05", rarity: "C", type: "INSULT", emoji: "🫧", title: "https://files.catbox.moe/pjxada.jpg", title: "Air Tax", desc: "Every breath you take in her Garden costs extra." },
+  { id: "c6",  num: "#06", rarity: "C", type: "INSULT", emoji: "🪱", title: "https://files.catbox.moe/gcguij.jpg", title: "Try Again, Worm", desc: "Luck isn't on your side—and neither am I." },
+  { id: "c7",  num: "#07", rarity: "C", type: "INSULT", emoji: "🗑️", title: "https://files.catbox.moe/7en0cr.jpg", title: "Reject Pile", desc: "Even the gacha machine didn't want to give you anything good." },
+  { id: "c8",  num: "#08", rarity: "C", type: "INSULT", emoji: "🤡", title: "https://files.catbox.moe/f4yiwg.jpg", title: "Wishful Thinking", desc: "Did you actually think an SSR was dropping for you? Hilarious." },
+  { id: "c9",  num: "#09", rarity: "C", type: "INSULT", emoji: "📉", title: "https://files.catbox.moe/7ojnhi.jpg", title: "Aura Loss", desc: "-500 aura just for hitting the button that desperately." },
+  { id: "c10", num: "#10", rarity: "C", type: "INSULT", emoji: "💤", title: "https://files.catbox.moe/7jjuye.jpg", title: "Boring.", desc: "She almost fell asleep watching you roll this." },
+  { id: "c11", num: "#11", rarity: "C", type: "INSULT", emoji: "🧾", title: "https://files.catbox.moe/63bsur.jpg", title: "Receipt Check", desc: "Still empty-handed? Don't embarrass yourself in public." },
+  { id: "c12", num: "#12", rarity: "C", type: "INSULT", emoji: "🥶", title: "https://files.catbox.moe/ycixg5.jpg", title: "Left on Read", desc: "You rolled the exact feeling of being ignored for three days." },
+  { id: "c13", num: "#13", rarity: "C", type: "INSULT", emoji: "🪤", title: "https://files.catbox.moe/4d0osp.jpg", title: "Caught Staring", desc: "Easy trap. Zero self-control. Classic mortal." },
+  { id: "c14", num: "#14", rarity: "C", type: "TITLE",  emoji: "🪨", title: "https://files.catbox.moe/z5g9px.jpg", title: "Title: Background NPC", desc: "Not even a side character. Just standing there." },
+  { id: "c15", num: "#15", rarity: "C", type: "INSULT", emoji: "💅", title: "https://files.catbox.moe/c8dz15.jpg", title: "Not Impressed", desc: "Cute little free pull. Try bringing real devotion next time." },
+  { id: "c16", num: "#16", rarity: "C", type: "INSULT", emoji: "🧂", title: "https://files.catbox.moe/kn7shd.jpg", title: "Salty Yet?", desc: "Keep rolling commons. I love watching you squirm." },
+  { id: "c17", num: "#17", rarity: "C", type: "INSULT", emoji: "🪦", title: "https://files.catbox.moe/gb91ho.jpg", title: "Dignity RIP", desc: "Buried somewhere right next to your self-respect." },
+  { id: "c18", num: "#18", rarity: "C", type: "INSULT", emoji: "🚪", title: "https://files.catbox.moe/pj367q.jpg", title: "Door's Right There", desc: "You could leave anytime—we both know you won't." },
 
-  // RARE (28%)
-  { id: "r1", num: "#06", rarity: "R", type: "PHOTO", emoji: "💜", image: "from-PixAI-1998435529789565490.png", title: "Midnight Gaze", desc: "Caught staring again. Don't pretend you can look away." },
-  { id: "r2", num: "#07", rarity: "R", type: "TITLE", emoji: "🪑", title: "Title: Footstool", desc: "Congrats. You've been promoted from stranger to furniture." },
-  { id: "r3", num: "#08", rarity: "R", type: "PRAISE", emoji: "🎀", title: "Good Boy.", desc: "Don't get used to hearing it—and definitely don't blush." },
-  { id: "r4", num: "#09", rarity: "R", type: "TITLE", emoji: "👛", title: "Wallet-in-Training", desc: "Showing promise. Now go prove you're actually useful." },
+  // ================= RARE (10 cards — 23%) =================
+  { id: "r1",  num: "#19", rarity: "R", type: "PHOTO",  emoji: "💜", image: "from-PixAI-1998435529789565490.png", title: "Midnight Gaze", desc: "Caught staring again. Don't pretend you can look away." },
+  { id: "r2",  num: "#20", rarity: "R", type: "TITLE",  emoji: "🪑", title: "Title: Footstool", desc: "Congrats. You've been promoted from stranger to furniture." },
+  { id: "r3",  num: "#21", rarity: "R", type: "PRAISE", emoji: "🎀", title: "Good Boy.", desc: "Don't get used to hearing it—and definitely don't blush." },
+  { id: "r4",  num: "#22", rarity: "R", type: "TITLE",  emoji: "👛", title: "Wallet-in-Training", desc: "Showing promise. Now go prove you're actually useful." },
+  { id: "r5",  num: "#23", rarity: "R", type: "PRAISE", emoji: "😏", title: "Tiny Smirk", desc: "You barely earned half a smile from your demoness." },
+  { id: "r6",  num: "#24", rarity: "R", type: "TITLE",  emoji: "🐕", title: "Title: Stray Pet", desc: "Followed me home from X. You stay on the porch." },
+  { id: "r7",  num: "#25", rarity: "R", type: "PRAISE", emoji: "✨", title: "Barely Tolerated", desc: "You're slightly less annoying than the rest. Take the win." },
+  { id: "r8",  num: "#26", rarity: "R", type: "TITLE",  emoji: "🌸", title: "Pink Setup Donor", desc: "Fate says your next snack budget belongs to the Pink PC." },
+  { id: "r9",  num: "#27", rarity: "R", type: "PRAISE", emoji: "🖤", title: "Half a Nod", desc: "She acknowledged your existence for 0.4 seconds. Frame it." },
+  { id: "r10", num: "#28", rarity: "R", type: "TITLE",  emoji: "📌", title: "Pinned Stalker", desc: "Checking her timeline every hour doesn't count as a hobby." },
 
-  // EPIC / SR (13%)
-  { id: "s1", num: "#10", rarity: "SR", type: "PHOTO", emoji: "🌙", image: "wallpaper2.png", title: "Velvet Domain", desc: "A rare glimpse inside her realm. Consider yourself lucky." },
-  { id: "s2", num: "#11", rarity: "SR", type: "TASK", emoji: "💧", title: "Hydration Decree", desc: "Drink a full glass of water right now, loser. No whining." },
-  { id: "s3", num: "#12", rarity: "SR", type: "TASK", emoji: "🤫", title: "Silent Devotion", desc: "Repost Evelynn's pinned tweet silently. No begging in DMs." },
-  { id: "s4", num: "#13", rarity: "SR", type: "TASK", emoji: "🎀", title: "Pink Tax Notice", desc: "Your next small offering belongs to the Pink PC Build.", note: "Screenshot & show Evelynn if you're brave." },
+  // ================= EPIC / SR (5 cards — 8%) =================
+  { id: "s1",  num: "#29", rarity: "SR", type: "PHOTO", emoji: "🌙", image: "wallpaper2.png", title: "Velvet Domain", desc: "A rare glimpse inside her realm. Consider yourself lucky." },
+  { id: "s2",  num: "#30", rarity: "SR", type: "TASK",  emoji: "💧", title: "Hydration Decree", desc: "Drink a full glass of water right now, loser. No whining." },
+  { id: "s3",  num: "#31", rarity: "SR", type: "TASK",  emoji: "🤫", title: "Silent Devotion", desc: "Repost Evelynn's pinned tweet silently. No begging in DMs." },
+  { id: "s4",  num: "#32", rarity: "SR", type: "TASK",  emoji: "🧎", title: "Posture Check", desc: "Fix your back and stare at the screen like you have manners." },
+  { id: "s5",  num: "#33", rarity: "SR", type: "TASK",  emoji: "🎀", title: "Pink Tax Notice", desc: "Your next offering goes straight toward the Pink PC Build.", note: "Screenshot & show Evelynn if you're brave." },
 
-  // SSR (4%) — Holographic foil & exclusive tickets!
-  { id: "x1", num: "#14", rarity: "SSR", type: "PHOTO", emoji: "👑", image: "from-PixAI-2006011602090548928.png", title: "Abyssal Queen", desc: "Ultra-rare portrait unlocked! You summoned the demoness herself.", note: "Screenshot this SSR & DM on X after an offering for a bonus!" },
-  { id: "x2", num: "#15", rarity: "SSR", type: "TICKET", emoji: "💌", title: "Secret Wallpaper", desc: "Ticket for an exclusive HD Evelynn wallpaper sent privately.", note: "Screenshot & DM on X after an offering to claim." },
-  { id: "x3", num: "#16", rarity: "SSR", type: "TICKET", emoji: "💎", title: "Demoness Decree", desc: "Ticket for a rare 2-line decree written just for you.", note: "Screenshot & DM on X after an offering to claim." }
+  // ================= SSR (3 cards — 1%!) =================
+  { id: "x1",  num: "#34", rarity: "SSR", type: "PHOTO",  emoji: "👑", image: "from-PixAI-2006011602090548928.png", title: "Abyssal Queen", desc: "1% pull!! Ultra-rare portrait unlocked. You summoned the demoness herself.", note: "Screenshot this SSR & DM on X after an offering for a bonus!" },
+  { id: "x2",  num: "#35", rarity: "SSR", type: "VIDEO",  emoji: "🎬", title: "Rare Video Loop", desc: "Jackpot ticket for an exclusive animated Evelynn video sent privately.", note: "Buy a paid pull pack & DM this screenshot on X to claim." },
+  { id: "x3",  num: "#36", rarity: "SSR", type: "TICKET", emoji: "💌", title: "Secret Stash Drop", desc: "Jackpot ticket for an unseen exclusive HD drop straight to your DMs.", note: "Buy a paid pull pack & DM this screenshot on X to claim." }
 ];
 /* ===================================================================== */
 
 const STARS = { C: "★", R: "★★", SR: "★★★", SSR: "★★★★" };
-const STORAGE_KEY = "evelynnGachaStateV2";
+const STORAGE_KEY = "evelynnGachaStateV4";
 const RESET_MS = DAILY_RESET_HOURS * 60 * 60 * 1000;
 
 function loadState() {
@@ -1144,12 +1161,12 @@ function loadState() {
   return {
     pulls: FREE_PULLS_START,
     nextFreeAt: null,
-    collection: {},
-    redeemed: []
+    collection: {}
   };
 }
 
 let state = loadState();
+let activeFilter = "ALL";
 let sfxOn = true;
 let isPulling = false;
 
@@ -1193,6 +1210,28 @@ const payModal = document.getElementById("payModal");
 const cardModal = document.getElementById("cardModal");
 const viewerSlot = document.getElementById("viewerSlot");
 
+// Sync displayed rates line with RARITY_WEIGHTS automatically
+document.getElementById("ratesLine").textContent =
+  `Rates: Common ${RARITY_WEIGHTS.C}% • Rare ${RARITY_WEIGHTS.R}% • Epic (SR) ${RARITY_WEIGHTS.SR}% • SSR ${RARITY_WEIGHTS.SSR}% • +1 Free Pull Daily`;
+
+function createCardImage(item, fallbackClass, fallbackContent) {
+  const img = document.createElement("img");
+  img.src = item.image;
+  img.alt = item.title;
+  if (item.image.startsWith("http")) img.referrerPolicy = "no-referrer";
+  img.onerror = () => {
+    const parent = img.parentElement;
+    if (parent) {
+      img.remove();
+      const fb = document.createElement("div");
+      fb.className = fallbackClass;
+      fb.textContent = fallbackContent;
+      parent.prepend(fb);
+    }
+  };
+  return img;
+}
+
 function buildCardElement(item, badgeLabel = "") {
   const card = document.createElement("div");
   card.className = `tcg-card r-${item.rarity}`;
@@ -1208,18 +1247,16 @@ function buildCardElement(item, badgeLabel = "") {
   const art = document.createElement("div");
   art.className = "tcg-art";
   if (item.image) {
-    const img = document.createElement("img");
-    img.src = item.image;
-    img.alt = item.title;
-    img.onerror = () => {
-      art.innerHTML = `<div class="tcg-emoji">${item.emoji}</div>`;
-      if (badgeLabel) addBadge(art, badgeLabel);
-    };
-    art.appendChild(img);
+    art.appendChild(createCardImage(item, "tcg-emoji", item.emoji));
   } else {
     art.innerHTML = `<div class="tcg-emoji">${item.emoji}</div>`;
   }
-  if (badgeLabel) addBadge(art, badgeLabel);
+  if (badgeLabel) {
+    const b = document.createElement("span");
+    b.className = "tcg-new";
+    b.textContent = badgeLabel;
+    art.appendChild(b);
+  }
 
   const body = document.createElement("div");
   body.className = "tcg-body";
@@ -1236,14 +1273,6 @@ function buildCardElement(item, badgeLabel = "") {
   return card;
 }
 
-function addBadge(parent, label) {
-  const b = document.createElement("span");
-  b.className = "tcg-new";
-  b.textContent = label;
-  parent.appendChild(b);
-}
-
-// 3D Trading Card Tilt Effect (Desktop)
 function attachTilt(card) {
   card.addEventListener("mousemove", e => {
     const rect = card.getBoundingClientRect();
@@ -1251,9 +1280,7 @@ function attachTilt(card) {
     const y = (e.clientY - rect.top) / rect.height - 0.5;
     card.style.transform = `perspective(900px) rotateY(${x * 16}deg) rotateX(${-y * 16}deg) scale(1.03)`;
   });
-  card.addEventListener("mouseleave", () => {
-    card.style.transform = "";
-  });
+  card.addEventListener("mouseleave", () => { card.style.transform = ""; });
 }
 
 function updateUI() {
@@ -1277,10 +1304,7 @@ function updateUI() {
 function tickTimer() {
   if (state.pulls <= 0 && state.nextFreeAt) {
     const left = state.nextFreeAt - Date.now();
-    if (left <= 0) {
-      updateUI();
-      return;
-    }
+    if (left <= 0) { updateUI(); return; }
     const txt = formatCountdown(left);
     timerText.textContent = txt;
     modalTimer.textContent = `⏳ Next free pull in ${txt}`;
@@ -1290,12 +1314,26 @@ function tickTimer() {
 
 setInterval(tickTimer, 1000);
 
+// Filter tabs
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    renderBook();
+  });
+});
+
 function renderBook() {
   const unlockedCount = Object.keys(state.collection).length;
   bookProgress.textContent = `${unlockedCount} / ${POOL.length} Collected`;
   bookGrid.innerHTML = "";
 
-  POOL.forEach(item => {
+  const visible = activeFilter === "ALL"
+    ? POOL
+    : POOL.filter(item => item.rarity === activeFilter);
+
+  visible.forEach(item => {
     const count = state.collection[item.id] || 0;
     const el = document.createElement("div");
 
@@ -1312,11 +1350,7 @@ function renderBook() {
       const art = document.createElement("div");
       art.className = "mini-art";
       if (item.image) {
-        const img = document.createElement("img");
-        img.src = item.image;
-        img.alt = item.title;
-        img.onerror = () => { art.innerHTML = `<div class="mini-emoji">${item.emoji}</div>`; };
-        art.appendChild(img);
+        art.appendChild(createCardImage(item, "mini-emoji", item.emoji));
       } else {
         art.innerHTML = `<div class="mini-emoji">${item.emoji}</div>`;
       }
@@ -1349,11 +1383,10 @@ function renderBook() {
 function rollItem() {
   const total = RARITY_WEIGHTS.C + RARITY_WEIGHTS.R + RARITY_WEIGHTS.SR + RARITY_WEIGHTS.SSR;
   let r = Math.random() * total;
-  let tier = "C";
+  let tier = "SSR";
   if ((r -= RARITY_WEIGHTS.C) < 0) tier = "C";
   else if ((r -= RARITY_WEIGHTS.R) < 0) tier = "R";
   else if ((r -= RARITY_WEIGHTS.SR) < 0) tier = "SR";
-  else tier = "SSR";
 
   const list = POOL.filter(p => p.rarity === tier);
   return list[Math.floor(Math.random() * list.length)];
@@ -1416,29 +1449,23 @@ function handlePull() {
 function openPayModal(isEmpty) {
   document.getElementById("modalTitle").textContent = isEmpty
     ? "No more pulls, loser."
-    : "Want more pulls?";
+    : "Buy Private Pulls";
   document.getElementById("modalSub").textContent = isEmpty
-    ? "Go buy more if you wanna keep playing. Wait for tomorrow's free pull—or stop being cheap."
-    : "Pick a pack below and send your offering to keep collecting.";
-  document.getElementById("codeMsg").textContent = "";
+    ? "Go buy more if you wanna keep playing. Wait for tomorrow's free pull—or pay for private exclusive rolls."
+    : "Pick a pack below and DM your receipt so I can roll your exclusive prize.";
   tickTimer();
   payModal.classList.add("open");
 }
 
-function closePayModal() {
-  payModal.classList.remove("open");
-}
+function closePayModal() { payModal.classList.remove("open"); }
 
 function openCardModal(item, badge) {
   viewerSlot.innerHTML = "";
-  const card = buildCardElement(item, badge);
-  viewerSlot.appendChild(card);
+  viewerSlot.appendChild(buildCardElement(item, badge));
   cardModal.classList.add("open");
 }
 
-function closeCardModal() {
-  cardModal.classList.remove("open");
-}
+function closeCardModal() { cardModal.classList.remove("open"); }
 
 payModal.addEventListener("click", e => { if (e.target === payModal) closePayModal(); });
 cardModal.addEventListener("click", e => { if (e.target === cardModal) closeCardModal(); });
@@ -1446,32 +1473,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") { closePayModal(); closeCardModal(); }
 });
 
-function redeemCode() {
-  const input = document.getElementById("codeInput");
-  const msg = document.getElementById("codeMsg");
-  const code = input.value.trim().toUpperCase();
-
-  if (!code) { msg.textContent = "Type a code first, genius."; return; }
-  if (state.redeemed.includes(code)) { msg.textContent = "You already used that code."; return; }
-
-  if (Object.prototype.hasOwnProperty.call(UNLOCK_CODES, code)) {
-    const bonus = UNLOCK_CODES[code];
-    state.pulls += bonus;
-    state.nextFreeAt = null;
-    state.redeemed.push(code);
-    saveState();
-    updateUI();
-    input.value = "";
-    msg.textContent = `Unlocked +${bonus} pull${bonus === 1 ? "" : "s"}! Good boy. 💜`;
-    playChime("SR");
-    setTimeout(closePayModal, 900);
-  } else {
-    msg.textContent = "Nice try—that code is invalid.";
-    playChime("deny");
-  }
-}
-
-/* Built-In Sparkle Chimes (Web Audio API — zero files needed) */
+/* Built-In Sparkle Chimes */
 let audioCtx = null;
 
 function ensureAudio() {
