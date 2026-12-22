@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
 <title>Evelynn's Card Gacha — Pull for the Demoness</title>
-<meta name="description" content="Cute pink & purple demoness trading card gacha! 36 collectible Evelynn cards—photo cards, chibis, insults, titles, mini-tasks, and ultra-rare SSR secrets." />
+<meta name="description" content="Cute pink & purple demoness trading card gacha! 36 collectible Evelynn cards—photo cards, chibis, insults, titles, mini-tasks, and 1% ultra-rare SSR secrets." />
 
 <!-- Favicon (inline pink/purple heart star) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff9be5'/%3E%3Cstop offset='100%25' stop-color='%239b5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%231c052e'/%3E%3Cpath d='M32 50S13 38 13 24a10.5 10.5 0 0 1 19-6 10.5 10.5 0 0 1 19 6c0 14-19 26-19 26z' fill='url(%23g)'/%3E%3Ccircle cx='24' cy='21' r='3' fill='%23fff' opacity='.75'/%3E%3C/svg%3E" />
@@ -75,7 +75,7 @@ body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 15;
+  z-index: 70;
 }
 
 .wrap {
@@ -86,7 +86,6 @@ body::before {
   padding-top: 22px;
 }
 
-/* Top bar */
 .topbar {
   display: flex;
   justify-content: space-between;
@@ -148,7 +147,6 @@ body::before {
   background: rgba(168, 85, 247, 0.55);
 }
 
-/* Header */
 .hero {
   text-align: center;
   margin-bottom: 20px;
@@ -171,7 +169,6 @@ body::before {
   font-weight: 700;
 }
 
-/* Gacha Machine */
 .machine {
   position: relative;
   border-radius: 34px;
@@ -229,11 +226,8 @@ body::before {
   font-weight: 800;
 }
 
-.timer-pill.show {
-  display: inline-flex;
-}
+.timer-pill.show { display: inline-flex; }
 
-/* Stage */
 .stage {
   position: relative;
   min-height: 410px;
@@ -252,9 +246,7 @@ body::before {
   animation: floatOrb 3.8s ease-in-out infinite;
 }
 
-.orb-wrap.shaking {
-  animation: shakeOrb 0.17s infinite alternate;
-}
+.orb-wrap.shaking { animation: shakeOrb 0.17s infinite alternate; }
 
 .orb-ring {
   position: absolute;
@@ -335,9 +327,7 @@ body::before {
   100% { transform: translate(5px, -2px) rotate(6deg) scale(1.08); }
 }
 
-@keyframes spinSlow {
-  to { transform: rotate(360deg); }
-}
+@keyframes spinSlow { to { transform: rotate(360deg); } }
 
 /* Collectible Trading Card */
 .tcg-card {
@@ -357,10 +347,7 @@ body::before {
   user-select: none;
 }
 
-.stage .tcg-card {
-  display: none;
-}
-
+.stage .tcg-card { display: none; }
 .stage .tcg-card.show {
   display: flex;
   animation: cardFlipIn 0.6s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
@@ -371,24 +358,9 @@ body::before {
   100% { opacity: 1; transform: scale(1) rotateY(0deg); }
 }
 
-.tcg-card.r-C {
-  background: linear-gradient(155deg, #432461, #210e36);
-  border-color: #d8b4fe;
-  box-shadow: 0 14px 36px rgba(216, 180, 254, 0.32);
-}
-
-.tcg-card.r-R {
-  background: linear-gradient(155deg, #74216e, #371048);
-  border-color: #ff9be5;
-  box-shadow: 0 14px 44px rgba(255, 119, 209, 0.48);
-}
-
-.tcg-card.r-SR {
-  background: linear-gradient(155deg, #4c1d95, #86198f 60%, #be185d);
-  border-color: #f0abfc;
-  box-shadow: 0 16px 52px rgba(217, 70, 239, 0.62);
-}
-
+.tcg-card.r-C   { background: linear-gradient(155deg, #432461, #210e36); border-color: #d8b4fe; box-shadow: 0 14px 36px rgba(216, 180, 254, 0.32); }
+.tcg-card.r-R   { background: linear-gradient(155deg, #74216e, #371048); border-color: #ff9be5; box-shadow: 0 14px 44px rgba(255, 119, 209, 0.48); }
+.tcg-card.r-SR  { background: linear-gradient(155deg, #4c1d95, #86198f 60%, #be185d); border-color: #f0abfc; box-shadow: 0 16px 52px rgba(217, 70, 239, 0.62); }
 .tcg-card.r-SSR {
   background: linear-gradient(135deg, #ff7fd6 0%, #a855f7 48%, #ffe07d 100%);
   border-color: #fff6c9;
@@ -396,7 +368,6 @@ body::before {
   box-shadow: 0 16px 60px rgba(255, 224, 125, 0.72), 0 0 80px rgba(255, 119, 209, 0.58);
 }
 
-/* Holographic Foil Sheen on SR / SSR */
 .tcg-card.r-SR::after,
 .tcg-card.r-SSR::after {
   content: "";
@@ -439,22 +410,9 @@ body::before {
   color: #fff;
 }
 
-.tcg-card.r-SSR .tcg-num {
-  background: #240433;
-  color: #ffe07d;
-}
-
-.tcg-stars {
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  color: #ffe07d;
-  text-shadow: 0 1px 6px rgba(0,0,0,0.45);
-}
-
-.tcg-card.r-SSR .tcg-stars {
-  color: #240433;
-  text-shadow: none;
-}
+.tcg-card.r-SSR .tcg-num { background: #240433; color: #ffe07d; }
+.tcg-stars { font-size: 0.78rem; letter-spacing: 0.08em; color: #ffe07d; text-shadow: 0 1px 6px rgba(0,0,0,0.45); }
+.tcg-card.r-SSR .tcg-stars { color: #240433; text-shadow: none; }
 
 .tcg-badge {
   position: relative;
@@ -469,10 +427,7 @@ body::before {
   color: #fff;
 }
 
-.tcg-card.r-SSR .tcg-badge {
-  background: rgba(36, 4, 51, 0.16);
-  color: #240433;
-}
+.tcg-card.r-SSR .tcg-badge { background: rgba(36, 4, 51, 0.16); color: #240433; }
 
 .tcg-art {
   position: relative;
@@ -497,10 +452,7 @@ body::before {
   display: block;
 }
 
-.tcg-emoji {
-  font-size: 4.4rem;
-  filter: drop-shadow(0 8px 18px rgba(0,0,0,0.35));
-}
+.tcg-emoji { font-size: 4.4rem; filter: drop-shadow(0 8px 18px rgba(0,0,0,0.35)); }
 
 .tcg-new {
   position: absolute;
@@ -528,41 +480,14 @@ body::before {
   gap: 4px;
 }
 
-.tcg-card.r-SSR .tcg-body {
-  background: rgba(255, 255, 255, 0.38);
-}
+.tcg-card.r-SSR .tcg-body { background: rgba(255, 255, 255, 0.38); }
+.tcg-title { font-family: 'Fredoka', sans-serif; font-size: 1.18rem; line-height: 1.15; }
+.tcg-desc  { font-size: 0.84rem; line-height: 1.4; font-weight: 600; opacity: 0.95; }
+.tcg-note  { margin-top: 2px; font-size: 0.72rem; font-weight: 900; color: var(--pink-soft); }
+.tcg-card.r-SSR .tcg-note { color: #4b075d; }
 
-.tcg-title {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 1.18rem;
-  line-height: 1.15;
-}
-
-.tcg-desc {
-  font-size: 0.84rem;
-  line-height: 1.4;
-  font-weight: 600;
-  opacity: 0.95;
-}
-
-.tcg-note {
-  margin-top: 2px;
-  font-size: 0.72rem;
-  font-weight: 900;
-  color: var(--pink-soft);
-}
-
-.tcg-card.r-SSR .tcg-note {
-  color: #4b075d;
-}
-
-/* Pull Buttons */
-.actions {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
+/* Buttons */
+.actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
 
 .pull-btn {
   cursor: pointer;
@@ -575,32 +500,14 @@ body::before {
   border: 2.5px solid #ffe4f8;
   color: #fff;
   background: linear-gradient(135deg, #ff56b8 0%, #c04dff 55%, #7c3aed 100%);
-  box-shadow:
-    0 8px 0 #5b189a,
-    0 14px 30px rgba(255, 86, 184, 0.45);
+  box-shadow: 0 8px 0 #5b189a, 0 14px 30px rgba(255, 86, 184, 0.45);
   transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.2s ease;
 }
 
-.pull-btn:hover {
-  filter: brightness(1.08);
-  transform: translateY(-2px);
-}
-
-.pull-btn:active {
-  transform: translateY(4px);
-  box-shadow:
-    0 3px 0 #5b189a,
-    0 6px 18px rgba(255, 86, 184, 0.35);
-}
-
-.pull-btn:disabled {
-  cursor: wait;
-  opacity: 0.75;
-}
-
-.pull-btn.empty {
-  background: linear-gradient(135deg, #5b189a, #ff459f);
-}
+.pull-btn:hover { filter: brightness(1.08); transform: translateY(-2px); }
+.pull-btn:active { transform: translateY(4px); box-shadow: 0 3px 0 #5b189a, 0 6px 18px rgba(255, 86, 184, 0.35); }
+.pull-btn:disabled { cursor: wait; opacity: 0.75; }
+.pull-btn.empty { background: linear-gradient(135deg, #5b189a, #ff459f); }
 
 .buy-btn-mini {
   cursor: pointer;
@@ -615,10 +522,7 @@ body::before {
   transition: 0.2s ease;
 }
 
-.buy-btn-mini:hover {
-  transform: translateY(-2px);
-  background: rgba(255, 119, 209, 0.32);
-}
+.buy-btn-mini:hover { transform: translateY(-2px); background: rgba(255, 119, 209, 0.32); }
 
 .rates-line {
   margin-top: 15px;
@@ -646,11 +550,7 @@ body::before {
   margin-bottom: 14px;
 }
 
-.book-head h2 {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 1.45rem;
-  color: #ffe3f8;
-}
+.book-head h2 { font-family: 'Fredoka', sans-serif; font-size: 1.45rem; color: #ffe3f8; }
 
 .book-progress {
   font-size: 0.88rem;
@@ -662,12 +562,7 @@ body::before {
   border: 1px solid rgba(255, 168, 232, 0.35);
 }
 
-.filters {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-}
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
 
 .filter-btn {
   cursor: pointer;
@@ -682,16 +577,8 @@ body::before {
   transition: 0.18s ease;
 }
 
-.filter-btn:hover {
-  border-color: rgba(255, 168, 232, 0.65);
-  color: #fff;
-}
-
-.filter-btn.active {
-  background: linear-gradient(135deg, #ff56b8, #9b4dff);
-  border-color: #ffe4f8;
-  color: #fff;
-}
+.filter-btn:hover { border-color: rgba(255, 168, 232, 0.65); color: #fff; }
+.filter-btn.active { background: linear-gradient(135deg, #ff56b8, #9b4dff); border-color: #ffe4f8; color: #fff; }
 
 .book-grid {
   display: grid;
@@ -752,14 +639,7 @@ body::before {
   border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
-.mini-art img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  display: block;
-}
-
+.mini-art img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
 .mini-emoji { font-size: 2.2rem; }
 .mini-name  { font-size: 0.72rem; font-weight: 800; line-height: 1.2; text-align: center; }
 .mini-meta  { font-size: 0.62rem; font-weight: 900; letter-spacing: 0.06em; text-align: center; opacity: 0.82; }
@@ -793,11 +673,7 @@ body::before {
   transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
-.modal-backdrop.open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
+.modal-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
 
 .modal {
   position: relative;
@@ -851,12 +727,7 @@ body::before {
   color: #ffe3f8;
 }
 
-.tiers {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-bottom: 12px;
-}
+.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
 
 .tier {
   position: relative;
@@ -902,12 +773,7 @@ body::before {
   line-height: 1.4;
 }
 
-.pay-links {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 12px;
-}
+.pay-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
 
 .pay-link {
   display: block;
@@ -925,10 +791,55 @@ body::before {
 .pay-link:hover { transform: translateY(-2px); filter: brightness(1.12); }
 .pay-link.primary { grid-column: span 2; background: linear-gradient(135deg, #ff56b8, #9b4dff); border-color: #ffe4f8; }
 
-.modal-note {
-  font-size: 0.77rem;
-  color: rgba(240, 201, 255, 0.82);
-  line-height: 1.45;
+.modal-note { font-size: 0.77rem; color: rgba(240, 201, 255, 0.82); line-height: 1.45; margin-bottom: 14px; }
+
+/* Hashed Pull Code Box */
+.code-box {
+  display: flex;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(255, 168, 232, 0.3);
+}
+
+.code-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 168, 232, 0.38);
+  background: rgba(16, 2, 28, 0.68);
+  color: #fff;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  outline: none;
+}
+
+.code-box input::placeholder { color: rgba(240, 201, 255, 0.52); text-transform: none; letter-spacing: 0; font-weight: 600; }
+
+.code-box button {
+  cursor: pointer;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 198, 238, 0.55);
+  background: linear-gradient(135deg, rgba(255, 86, 184, 0.55), rgba(155, 77, 255, 0.55));
+  color: #fff;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: 0.18s ease;
+}
+
+.code-box button:hover { filter: brightness(1.12); }
+
+.code-msg {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  min-height: 1.15em;
+  color: var(--pink-soft);
 }
 
 .viewer-wrap {
@@ -939,10 +850,7 @@ body::before {
   gap: 12px;
 }
 
-.viewer-wrap .tcg-card {
-  width: min(340px, 88vw);
-  min-height: 455px;
-}
+.viewer-wrap .tcg-card { width: min(340px, 88vw); min-height: 455px; }
 
 footer {
   margin-top: 28px;
@@ -1002,12 +910,10 @@ footer a:hover { text-decoration: underline; }
 
     <div class="actions">
       <button class="pull-btn" id="pullBtn" type="button" onclick="handlePull()">SUMMON ×1</button>
-      <button class="buy-btn-mini" type="button" onclick="openPayModal(false)">Buy Private Pulls</button>
+      <button class="buy-btn-mini" type="button" onclick="openPayModal(false)">Buy Pulls / Code</button>
     </div>
 
-    <div class="rates-line" id="ratesLine">
-      Rates: Common 68% • Rare 23% • Epic (SR) 8% • SSR 1% • +1 Free Pull Daily
-    </div>
+    <div class="rates-line" id="ratesLine"></div>
   </main>
 
   <section class="book">
@@ -1031,14 +937,14 @@ footer a:hover { text-decoration: underline; }
   </footer>
 </div>
 
-<!-- Out of Pulls / Private Paid Pulls Popup (Option B) -->
+<!-- Out of Pulls / Buy More + Secret Code Popup -->
 <div class="modal-backdrop" id="payModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
     <button class="modal-close" type="button" onclick="closePayModal()" aria-label="Close">&times;</button>
     <div class="modal-emoji">💅</div>
     <h2 id="modalTitle">No more pulls, loser.</h2>
     <p class="modal-sub" id="modalSub">
-      Go buy more if you wanna keep playing. Wait for tomorrow's free pull—or pay for private exclusive rolls.
+      Go buy more if you wanna keep playing. Wait for tomorrow's free pull—or get a pull code to keep filling your binder.
     </p>
     <div class="modal-timer" id="modalTimer" style="display:none;"></div>
 
@@ -1059,7 +965,7 @@ footer a:hover { text-decoration: underline; }
     </div>
 
     <div class="perks-line">
-      ✨ Paid pulls are rolled privately by Evelynn—unseen HD photos, spicy sets & ultra-rare animated videos sent straight to your DMs!
+      ✨ Buy a pack & DM your receipt on X to get your secret pull code! Keep every card in your own binder—and screenshot any SSR ticket to claim exclusive videos & unseen drops privately.
     </div>
 
     <div class="pay-links">
@@ -1071,8 +977,14 @@ footer a:hover { text-decoration: underline; }
     </div>
 
     <p class="modal-note">
-      Send your offering first (leave payment notes blank!), then DM your receipt screenshot on X. Once confirmed, I'll roll your prize and send it privately.
+      Send your offering first (leave payment notes blank!). Once verified, I'll DM you a secret pull code right away.
     </p>
+
+    <div class="code-box">
+      <input id="codeInput" type="text" placeholder="Paste your pull code here..." autocomplete="off" />
+      <button type="button" onclick="redeemCode()">Unlock</button>
+    </div>
+    <div class="code-msg" id="codeMsg"></div>
   </div>
 </div>
 
@@ -1086,12 +998,13 @@ footer a:hover { text-decoration: underline; }
 
 <script>
 /* =====================================================================
-   EASY SETTINGS — Edit drop rates & add Evelynn pictures right here!
-   To add a picture to ANY card, add:  image: "your-file.png",
+   EASY SETTINGS — Paste SHA-256 hashes from code-hasher.html below!
+   Format: "scrambled-hash-here": numberOfPulls,
+   No plain-text codes ever appear in your public GitHub code!
    Note: Keep paid/exclusive videos & NSFW OFF GitHub — send privately!
    ===================================================================== */
 const FREE_PULLS_START = 3;
-const DAILY_RESET_HOURS = 24; // +1 free pull every 24h when at 0
+const DAILY_RESET_HOURS = 24;
 
 // Drop rates in % (want SSR even harder? Set SSR: 0.5 and C: 68.5!)
 const RARITY_WEIGHTS = {
@@ -1099,6 +1012,12 @@ const RARITY_WEIGHTS = {
   R: 23,
   SR: 8,
   SSR: 1
+};
+
+// Paste generated hash lines from your PRIVATE code-hasher.html here:
+const HASHED_CODES = {
+  // Example format (replace with real hashes from code-hasher.html):
+  // "paste64characterhashhere": 3,
 };
 
 // 36 Collectible Trading Cards!
@@ -1125,9 +1044,9 @@ const POOL = [
 
   // ================= RARE (10 cards — 23%) =================
   { id: "r1",  num: "#19", rarity: "R", type: "PHOTO",  emoji: "💜", image: "from-PixAI-1998435529789565490.png", title: "Midnight Gaze", desc: "Caught staring again. Don't pretend you can look away." },
-  { id: "r2",  num: "#20", rarity: "R", type: "TITLE",  emoji: "🪑", image: "Title: Footstool", desc: "Congrats. You've been promoted from stranger to furniture." },
-  { id: "r3",  num: "#21", rarity: "R", type: "PRAISE", emoji: "🎀", title: "Good Boy.", desc: "Don't get used to hearing it—and definitely don't blush." },
-  { id: "r4",  num: "#22", rarity: "R", type: "TITLE",  emoji: "👛", title: "Wallet-in-Training", desc: "Showing promise. Now go prove you're actually useful." },
+  { id: "r2",  num: "#20", rarity: "R", type: "TITLE",  emoji: "🪑", image: "https://files.catbox.moe/7l8tob.png", title: "Footstool", desc: "Congrats. You've been promoted from stranger to furniture." },
+  { id: "r3",  num: "#21", rarity: "R", type: "PRAISE", emoji: "🎀", image: "https://files.catbox.moe/en5w1i.png", title: "Good Boy.", desc: "Don't get used to hearing it—and definitely don't blush." },
+  { id: "r4",  num: "#22", rarity: "R", type: "TITLE",  emoji: "👛", image: "https://files.catbox.moe/qhijmr.png", title: "Wallet-in-Training", desc: "Showing promise. Now go prove you're actually useful." },
   { id: "r5",  num: "#23", rarity: "R", type: "PRAISE", emoji: "😏", title: "Tiny Smirk", desc: "You barely earned half a smile from your demoness." },
   { id: "r6",  num: "#24", rarity: "R", type: "TITLE",  emoji: "🐕", title: "Title: Stray Pet", desc: "Followed me home from X. You stay on the porch." },
   { id: "r7",  num: "#25", rarity: "R", type: "PRAISE", emoji: "✨", title: "Barely Tolerated", desc: "You're slightly less annoying than the rest. Take the win." },
@@ -1144,24 +1063,30 @@ const POOL = [
 
   // ================= SSR (3 cards — 1%!) =================
   { id: "x1",  num: "#34", rarity: "SSR", type: "PHOTO",  emoji: "👑", image: "from-PixAI-2006011602090548928.png", title: "Abyssal Queen", desc: "1% pull!! Ultra-rare portrait unlocked. You summoned the demoness herself.", note: "Screenshot this SSR & DM on X after an offering for a bonus!" },
-  { id: "x2",  num: "#35", rarity: "SSR", type: "VIDEO",  emoji: "🎬", title: "Rare Video Loop", desc: "Jackpot ticket for an exclusive animated Evelynn video sent privately.", note: "Buy a paid pull pack & DM this screenshot on X to claim." },
-  { id: "x3",  num: "#36", rarity: "SSR", type: "TICKET", emoji: "💌", title: "Secret Stash Drop", desc: "Jackpot ticket for an unseen exclusive HD drop straight to your DMs.", note: "Buy a paid pull pack & DM this screenshot on X to claim." }
+  { id: "x2",  num: "#35", rarity: "SSR", type: "VIDEO",  emoji: "🎬", title: "Rare Video Loop", desc: "Jackpot ticket for an exclusive animated Evelynn video sent privately.", note: "Screenshot this SSR & DM on X to claim your private video!" },
+  { id: "x3",  num: "#36", rarity: "SSR", type: "TICKET", emoji: "💌", title: "Secret Stash Drop", desc: "Jackpot ticket for an unseen exclusive HD drop sent straight to your DMs.", note: "Screenshot this SSR & DM on X to claim your private drop!" }
 ];
 /* ===================================================================== */
 
 const STARS = { C: "★", R: "★★", SR: "★★★", SSR: "★★★★" };
-const STORAGE_KEY = "evelynnGachaStateV4";
+const STORAGE_KEY = "evelynnGachaStateV5";
 const RESET_MS = DAILY_RESET_HOURS * 60 * 60 * 1000;
 
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed.redeemed)) parsed.redeemed = [];
+      if (!parsed.collection) parsed.collection = {};
+      return parsed;
+    }
   } catch {}
   return {
     pulls: FREE_PULLS_START,
     nextFreeAt: null,
-    collection: {}
+    collection: {},
+    redeemed: []
   };
 }
 
@@ -1197,6 +1122,14 @@ function formatCountdown(ms) {
   return `${h}:${m}:${sec}`;
 }
 
+async function sha256Hex(text) {
+  const data = new TextEncoder().encode(text);
+  const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(hashBuffer))
+    .map(b => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
 const pullsEl = document.getElementById("pullsLeft");
 const pullBtn = document.getElementById("pullBtn");
 const timerPill = document.getElementById("timerPill");
@@ -1210,7 +1143,6 @@ const payModal = document.getElementById("payModal");
 const cardModal = document.getElementById("cardModal");
 const viewerSlot = document.getElementById("viewerSlot");
 
-// Sync displayed rates line with RARITY_WEIGHTS automatically
 document.getElementById("ratesLine").textContent =
   `Rates: Common ${RARITY_WEIGHTS.C}% • Rare ${RARITY_WEIGHTS.R}% • Epic (SR) ${RARITY_WEIGHTS.SR}% • SSR ${RARITY_WEIGHTS.SSR}% • +1 Free Pull Daily`;
 
@@ -1314,7 +1246,6 @@ function tickTimer() {
 
 setInterval(tickTimer, 1000);
 
-// Filter tabs
 document.querySelectorAll(".filter-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
@@ -1445,14 +1376,70 @@ function handlePull() {
   }, 1050);
 }
 
+/* Redeem Hashed Code */
+async function redeemCode() {
+  const input = document.getElementById("codeInput");
+  const msg = document.getElementById("codeMsg");
+  const raw = input.value.trim().toUpperCase();
+
+  if (!raw) {
+    msg.textContent = "Type a code first, genius.";
+    return;
+  }
+
+  if (!window.crypto || !crypto.subtle) {
+    msg.textContent = "Open this page over HTTPS (GitHub Pages) to redeem codes.";
+    return;
+  }
+
+  try {
+    const hash = await sha256Hex(raw);
+
+    if (state.redeemed.includes(hash)) {
+      msg.textContent = "You already redeemed that code.";
+      playChime("deny");
+      return;
+    }
+
+    if (Object.prototype.hasOwnProperty.call(HASHED_CODES, hash)) {
+      const bonus = Number(HASHED_CODES[hash]) || 0;
+      if (bonus <= 0) {
+        msg.textContent = "That code is expired.";
+        playChime("deny");
+        return;
+      }
+      state.pulls += bonus;
+      state.nextFreeAt = null;
+      state.redeemed.push(hash);
+      saveState();
+      updateUI();
+      input.value = "";
+      msg.textContent = `Unlocked +${bonus} pull${bonus === 1 ? "" : "s"}! Good boy. 💜`;
+      playChime("SR");
+      burstSparkles("SR");
+      setTimeout(closePayModal, 950);
+    } else {
+      msg.textContent = "Nice try—that code is invalid.";
+      playChime("deny");
+    }
+  } catch {
+    msg.textContent = "Could not check code right now. Try again.";
+  }
+}
+
+document.getElementById("codeInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") redeemCode();
+});
+
 /* Modals */
 function openPayModal(isEmpty) {
   document.getElementById("modalTitle").textContent = isEmpty
     ? "No more pulls, loser."
-    : "Buy Private Pulls";
+    : "Buy Pulls / Redeem Code";
   document.getElementById("modalSub").textContent = isEmpty
-    ? "Go buy more if you wanna keep playing. Wait for tomorrow's free pull—or pay for private exclusive rolls."
-    : "Pick a pack below and DM your receipt so I can roll your exclusive prize.";
+    ? "Go buy more if you wanna keep playing. Wait for tomorrow's free pull—or get a code to keep filling your binder."
+    : "Pick a pack below, DM your receipt on X, and unlock extra pulls straight into your game.";
+  document.getElementById("codeMsg").textContent = "";
   tickTimer();
   payModal.classList.add("open");
 }
