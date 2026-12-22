@@ -486,6 +486,34 @@ body::before {
 .tcg-note  { margin-top: 2px; font-size: 0.72rem; font-weight: 900; color: var(--pink-soft); }
 .tcg-card.r-SSR .tcg-note { color: #4b075d; }
 
+  .tcg-downloads {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.dl-btn {
+  flex: 1;
+  text-align: center;
+  padding: 6px 8px;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 900;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(135deg, rgba(255, 86, 184, 0.85), rgba(124, 58, 237, 0.85));
+  border: 1px solid rgba(255, 224, 248, 0.65);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.dl-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
 /* Buttons */
 .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
 
@@ -1075,7 +1103,21 @@ const POOL = [
   { id: "r10", num: "#28", rarity: "R", type: "TITLE",  emoji: "📌", image: "https://files.catbox.moe/u8fuak.png", title: "Pinned Stalker", desc: "Checking her timeline every hour doesn't count as a hobby." },
 
   // ================= EPIC / SR (5 cards — 8%) =================
-  { id: "s1",  num: "#29", rarity: "SR", type: "PHOTO", emoji: "🌙", image: "wallpaper2.png", title: "Velvet Domain", desc: "A rare glimpse inside her realm. Consider yourself lucky." },
+  {
+    id: "s1",
+    num: "#29",
+    rarity: "SR",
+    type: "WALLPAPER",
+    emoji: "🌙",
+    image: "velvet-phone.jpg",
+    imgPos: "center 70%",
+    title: "Velvet Domain",
+    desc: "Phone & desktop HD wallpapers from her balcony realm.",
+    downloads: [
+      { label: "⬇ Desktop HD", file: "velvet-desktop.jpg", saveAs: "Evelynn-Velvet-Desktop.jpg" },
+      { label: "⬇ Phone HD",   file: "velvet-phone.jpg",   saveAs: "Evelynn-Velvet-Phone.jpg" }
+    ]
+  }, 
   { id: "s2",  num: "#30", rarity: "SR", type: "TASK",  emoji: "💧", title: "Hydration Decree", desc: "Drink a full glass of water right now, loser. No whining." },
   { id: "s3",  num: "#31", rarity: "SR", type: "TASK",  emoji: "🤫", title: "Silent Devotion", desc: "Repost Evelynn's pinned tweet silently. No begging in DMs." },
   { id: "s4",  num: "#32", rarity: "SR", type: "TASK",  emoji: "🧎", title: "Posture Check", desc: "Fix your back and stare at the screen like you have manners." },
@@ -1170,6 +1212,7 @@ function createCardImage(item, fallbackClass, fallbackContent) {
   const img = document.createElement("img");
   img.src = item.image;
   img.alt = item.title;
+  if (item.imgPos) img.style.objectPosition = item.imgPos;
   if (item.image.startsWith("http")) img.referrerPolicy = "no-referrer";
   img.onerror = () => {
     const parent = img.parentElement;
@@ -1213,6 +1256,20 @@ function buildCardElement(item, badgeLabel = "") {
   const body = document.createElement("div");
   body.className = "tcg-body";
   body.innerHTML = `
+  if (Array.isArray(item.downloads) && item.downloads.length > 0) {
+    const dlWrap = document.createElement("div");
+    dlWrap.className = "tcg-downloads";
+    item.downloads.forEach(dl => {
+      const a = document.createElement("a");
+      a.className = "dl-btn";
+      a.href = dl.file;
+      a.setAttribute("download", dl.saveAs || "");
+      a.textContent = dl.label;
+      a.addEventListener("click", e => e.stopPropagation());
+      dlWrap.appendChild(a);
+    });
+    body.appendChild(dlWrap);
+  }
     <div class="tcg-title">${item.title}</div>
     <div class="tcg-desc">${item.desc}</div>
     ${item.note ? `<div class="tcg-note">${item.note}</div>` : ""}
