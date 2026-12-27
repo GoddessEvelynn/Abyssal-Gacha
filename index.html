@@ -1390,5 +1390,73 @@ function animateSparkles() {
 
 </script>
 <script src="collector.js"></script>
+<!-- EV-COUNT-START -->
+<script>
+(function evelynnStats(website) {
+  if (location.origin !== 'https://goddessevelynn.github.io' ||
+      !/^\/Abyssal-Gacha\/(?:index\.html)?$/.test(location.pathname)) return;
+  const key = 'evGachaStatsOff';
+  const protectedMode = navigator.globalPrivacyControl === true ||
+    navigator.doNotTrack === '1' || window.doNotTrack === '1';
+  let off = protectedMode;
+  try { off ||= localStorage.getItem(key) === '1'; } catch { off = true; }
+  const slot = document.getElementById('revealedSlot');
+  const footer = document.querySelector('footer');
+  if (!slot || !footer) return;
+  const note = document.createElement('p');
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'link';
+  toggle.style.cssText = 'background:none;border:none;cursor:pointer;color:inherit;font:inherit;text-decoration:underline;padding:4px';
+  note.append('Umami counts visits and the first summon per page. ',toggle);
+  footer.append(note);
+  function label() {
+    toggle.textContent = protectedMode ? 'Stats off by browser preference' :
+      off ? 'Stats off · Enable on next visit' : 'Turn off stats on this browser';
+    toggle.disabled = protectedMode;
+  }
+  label();
+  toggle.onclick = () => {
+    off = !off;
+    try {
+      if (off) localStorage.setItem(key,'1'); else localStorage.removeItem(key);
+      label();
+    } catch {
+      off = true;
+      toggle.textContent = 'Stats off · Preference could not be saved';
+    }
+  };
+  if (off) return;
+  const query = new URLSearchParams(location.search);
+  const launch = query.get('utm_source') === 'x' && query.get('utm_campaign') === 'launch';
+  const url = '/Abyssal-Gacha/' + (launch ? '?utm_source=x&utm_campaign=launch' : '');
+  function count(name) {
+    try {
+      if (off || localStorage.getItem(key) === '1') return;
+      const payload = {website, hostname: location.hostname, url, title: 'Abyssal Gacha'};
+      if (name) payload.name = name;
+      fetch('https://gateway.umami.is/api/send', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        referrerPolicy: 'no-referrer', credentials: 'omit', keepalive: true,
+        body: JSON.stringify({type: 'event', payload})
+      }).catch(() => {});
+    } catch { /* Stats must never interrupt play. */ }
+  }
+  function start() {
+    if (document.visibilityState !== 'visible') return;
+    document.removeEventListener('visibilitychange', start);
+    count();
+    const watcher = new MutationObserver(() => {
+      if (!slot.querySelector('.tcg-card.show')) return;
+      watcher.disconnect();
+      count('first-summon');
+    });
+    watcher.observe(slot,{childList:true});
+  }
+  document.addEventListener('visibilitychange', start);
+  start();
+})("7fd428b2-1f10-48af-99c9-67507da209ef");
+</script>
+<!-- EV-COUNT-END -->
 </body>
 </html>
