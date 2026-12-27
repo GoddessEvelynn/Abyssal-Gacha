@@ -975,6 +975,21 @@ button.fl-card:hover{transform:translateY(-3px);border-color:white}
   .fl-card{min-width:82px}
 }
 @media(max-width:365px){#letterBtn{width:100%;justify-content:center}}
+.fl-odds{margin:10px auto 12px;width:min(100%,365px);font:750 .91rem/1.28 Nunito;text-align:left;padding:9px 11px;background:#180b29aa;border:1px solid #ffcce032;border-radius:15px}
+.fl-odds div{display:flex;align-items:center;gap:10px}
+.fl-odds div+div{margin-top:6px}
+.fl-odds b{white-space:nowrap;color:#ffbddf;font-weight:900}
+.fl-odds div:first-child b,.fl-win b{color:#a5f2dc}
+.fl-win{border-color:#a5f2dc99;background:#14373d99}
+.fl-last small{color:#ffeda6}
+.fl-consent{display:flex;gap:10px;justify-content:center;align-items:center;text-align:left;margin:0 auto;min-height:44px;max-width:365px;padding:8px 10px;border:1px solid #ffcd8e85;border-radius:12px;color:#ffebc5;background:#35162b;cursor:pointer;font:800 .94rem/1.35 Nunito}
+.fl-consent input{width:19px;height:19px;flex:none;accent-color:#ffb4dc;cursor:pointer}
+.fl-go:disabled{opacity:.56;cursor:default}
+.fl-scene:has(.fl-single):not(:has(.fl-go:disabled[data-sealed])) .fl-cast{width:78px}
+.fl-scene:has(.fl-single):not(:has(.fl-go:disabled[data-sealed])) .fl-talk{font-size:1.03rem;margin-bottom:12px;padding:16px 12px 10px}
+.fl-scene:has(.fl-single):not(:has(.fl-go:disabled[data-sealed])) .fl-single{width:111px;margin-bottom:13px}
+.fl-scene:has(.fl-single):not(:has(.fl-go:disabled[data-sealed])) .fl-warning{font-size:.93rem;line-height:1.32}
+@media(max-height:740px){.fl-scene:has(.fl-single):not(:has(.fl-go:disabled[data-sealed])) .fl-cast,.fl-scene:has(.fl-single):not(:has(.fl-go:disabled[data-sealed])) .fl-name{display:none}.fl-scene:has(.fl-single):not(:has(.fl-go:disabled[data-sealed])) .fl-talk{margin-top:0;padding:10px}.fl-scene:has(.fl-single):not(:has(.fl-go:disabled[data-sealed])) .fl-single{width:98px}}
 </style>
 </head>
 
@@ -1641,7 +1656,17 @@ function install(data){
   nextCheck=synced+15000;
   $("sync").textContent="Cloud saved";
   $("sync").className="";
-  const last=byId(state.lastDraw?.id);
+  if(lastCard&&!owned(lastCard)){
+    lastCard=null;
+    $("revealedSlot").replaceChildren();
+    $("orbWrap").hidden=false;
+    $("orbWrap").className="orb-wrap";
+  }
+  if(viewId && !state.collection[viewId] && $("panel").classList.contains("viewer")){
+    viewId="";
+    closePanel();
+  }
+  const last=state.collection[state.lastDraw?.id]?byId(state.lastDraw.id):null;
   $("recover").replaceChildren();
   $("recover").hidden=!last;
   if(last) $("recover").append(button("Last pull · "+last.title,()=>viewer(last),"link"));
@@ -1862,6 +1887,7 @@ function refreshActions(c) {
   if (viewId === c.id && $("viewerActions")) $("viewerActions").replaceWith(actions(c, true));
 }
 function viewer(c) {
+  if(!c||!owned(c))return toast("That card is locked. Refresh your binder.");
   viewId = c.id;
   const body = panel("Card " + c.num, "viewer");
   const order = all.filter(owned);
@@ -2068,7 +2094,7 @@ function exchange() {
   body.append(
     node("h3", "", "❀ " + petals() + " petals"),
     text(
-      "Each duplicate adds one petal. Claim another free each day. Trade petals for a missing card of your choice. Counts keep your lifetime copies. SSR cards are summon-only.",
+      "Each duplicate adds one petal. Claim another free each day. Trade petals for a missing card of your choice. Counts show your current copies. You can collect a lost card again. SSR cards are summon-only.",
     ),
   );
   const select = node("select");
@@ -2111,7 +2137,7 @@ function exchange() {
 // The Forbidden Letter. All ownership changes are decided in PostgreSQL.
 (() => {
   const quips = [
-    "Two little menaces in one binder? One of us had to go.",
+    "A little menace for my pocket. How convenient.",
     "She gave me that look too. We’re going to get along just fine.",
     "You gave me a card called Pathetic. I’m framing this.",
     "Did you hear that sigh? That was your card getting comfortable in my pocket.",
@@ -2127,11 +2153,12 @@ function exchange() {
     "Even a queen needs background characters.",
     "Am I impressed? No. Am I keeping it? Obviously.",
     "Just a pinch of salt. Perfect.",
-    "I’ll lay a little flower where your duplicate used to be.",
+    "I’ll lay a little flower where your card used to be.",
     "You’re right. The door IS right there. Bye~"
   ];
+  const canTrade = () => POOL.some(c=>c.rarity==="C" && !owned(c));
   const eligible = c => c.rarity==="C" && /^c([1-9]|1[0-8])$/.test(c.id) &&
-    state.collection[c.id] >= 2 && !state.favorites.includes(c.id) && !state.pins.includes(c.id);
+    state.collection[c.id] >= 1 && !state.favorites.includes(c.id) && !state.pins.includes(c.id);
   const exit = (label,fn=closePanel) => button(label,fn,"fl-exit");
   const next = (label,fn) => button(label,fn,"fl-go");
   const heading = s => node("div","fl-kicker",s);
@@ -2158,7 +2185,8 @@ function exchange() {
   function tile(c,single=false){
     const card=single?node("div","fl-card fl-single"):button("",()=>confirmGift(c),"fl-card");
     card.dataset.spare=c.id;
-    card.append(picture(c),node("span","",c.title),node("small","",c.num+" · ×"+state.collection[c.id]));
+    if(state.collection[c.id]===1) card.classList.add("fl-last");
+    card.append(picture(c),node("span","",c.title),node("small","",c.num+(state.collection[c.id]===1?" · Last copy":" · ×"+state.collection[c.id])));
     return card;
   }
   function openLetter(){
@@ -2174,33 +2202,61 @@ function exchange() {
     queen(el,"Excuse me? You were supposed to fall for that.",true);
     el.append(title("Nice try, Evelynn."),text("You kept every card."),next("Back to my binder",closePanel));
   }
+  function odds(){
+    const box=node("div","fl-odds");
+    for(const [rate,line] of [["1 in 3","A missing common in return"],["2 in 3","She leaves you empty-handed"]]){
+      const row=node("div");
+      row.append(node("b","",rate),node("span","",line));
+      box.append(row);
+    }
+    return box;
+  }
   function choose(){
     const el=scene(), options=POOL.filter(eligible);
-    if(!options.length){
-      queen(el,"You’ve left me absolutely nothing to steal. How rude.",true);
-      el.append(title("No spare commons"),text("Evelynn leaves your last copy, favorites and pinned cards alone."),next("Keep my cards",closePanel));
+    if(!canTrade()){
+      queen(el,"Every single common? Darling, what am I supposed to tempt you with?",true);
+      el.append(title("All 18 commons collected"),text("There’s no missing common to offer you. No deal today."),next("Keep my cards",closePanel));
       return;
     }
-    queen(el,"It said DO NOT CLICK, darling. Pick a spare card. If I like it, I might give you something in return~");
+    if(!options.length){
+      queen(el,"You’ve left me absolutely nothing to steal. How rude.",true);
+      el.append(title("No eligible commons"),text("Only common cards can be offered. Favorites and pinned cards stay safe."),next("Keep my cards",closePanel));
+      return;
+    }
+    queen(el,"One card for my collection. If I’m feeling generous, one for yours. Shall we make a deal?");
     const grid=node("div","fl-options");
     grid.append(...options.map(c=>tile(c)));
-    el.append(heading("Choose a spare common"),text("Tap a card to preview. Favorites, pins and last copies are safe."),
+    el.append(heading("A deal with the devil"),odds(),text("She always takes one copy. Tap a common to preview the deal. Favorites and pins are safe."),
       exit("Keep my cards",decline),grid);
   }
   function confirmGift(c){
-    if(!eligible(c))return choose();
-    const revision=state.revision, count=state.collection[c.id];
+    if(!eligible(c)||!canTrade())return choose();
+    const revision=state.revision, count=state.collection[c.id], last=count===1;
     const el=scene(), card=tile(c,true);
-    queen(el,"Oh, this one? You have exquisite taste.");
-    const submit=next("Give Evelynn 1 copy",()=>save(el,c,count,revision,submit));
+    queen(el,last?"Your very last one? How deliciously dramatic.":"I’ll take just one. You have my word on that.");
+    const submit=next("Seal the deal",()=>save(el,c,count,revision,submit));
     submit.id="flGive";
-    // Prevent a double tap on a tile from accepting the next screen.
-    submit.disabled=true;
-    setTimeout(()=>{if (el.isConnected) submit.disabled=false},700);
+    const warning=node("p","fl-warning",last
+      ? "Your last copy will be gone either way. This card locks until you collect it again."+(state.title===c.id?" Your equipped title will reset.":"")
+      : "You give up 1 copy either way. You’ll keep "+(count-1)+". This can’t be undone.");
+    warning.id="flRisk";
+    const terms=odds();terms.id="flOdds";
+    submit.setAttribute("aria-describedby","flRisk flOdds");
     const choices=node("div","fl-choices");
     choices.append(exit("Choose again",choose),exit("Keep my cards",decline));
-    el.append(card,text("You have "+count+" copies. You’ll keep "+(count-1)+"."),
-      node("p","fl-warning","This permanently removes one copy from your cloud binder. There’s no reward."),submit,choices);
+    el.append(card,warning,terms);
+    let armed=false;
+    const ack=node("input");ack.type="checkbox";ack.id="flConsent";
+    if(last){
+      const label=node("label","fl-consent");
+      label.append(ack,node("span","","I agree to give up my last copy of "+c.num+"."));
+      el.append(label);
+    }
+    const allow=()=>{submit.disabled=!armed||(last&&!ack.checked)};
+    ack.onchange=allow;
+    allow();
+    setTimeout(()=>{armed=true;allow()},700);
+    el.append(submit,choices);
   }
   const active=el=>connected && $("panel").open && el.isConnected;
   function fail(el,reason){
@@ -2209,17 +2265,17 @@ function exchange() {
     end.append(title("Check your binder"),text(reason),next("Back to my binder",closePanel));
   }
   async function save(el,c,count,revision,submit){
-    if(!active(el)||submit.disabled)return;
-    if(busy||pulling||state.revision!==revision||!eligible(c)||state.collection[c.id]!==count)
+    if(!active(el)||submit.disabled||(count===1&&!$("flConsent")?.checked))return;
+    if(busy||pulling||state.revision!==revision||!eligible(c)||!canTrade()||state.collection[c.id]!==count)
       return fail(el,"Your binder changed. Close the letter and refresh before choosing again.");
     busy=true;
     $("pullBtn").disabled=true;
     $("sync").textContent="Saving…";
-    el.querySelectorAll("button").forEach(btn=>btn.disabled=true);
+    el.querySelectorAll("button,input").forEach(btn=>btn.disabled=true);
     submit.textContent="Saving…";
     let result;
     try{
-      const {data,error}=await db.rpc("abyssal_letter",{p_revision:revision,p_card:c.id})
+      const {data,error}=await db.rpc("abyssal_pact",{p_revision:revision,p_card:c.id,p_last:count===1})
         .abortSignal(AbortSignal.timeout(15000));
       if(!connected)return;
       if(error?.code==="42501"||error?.code==="PGRST301")return showError("Check your Discord sign-in to open your binder.");
@@ -2227,7 +2283,9 @@ function exchange() {
         $("sync").textContent="Refresh needed";
         return fail(el,error.code==="PGRST202"?"This encounter isn’t installed yet. Your cards are safe.":"Your binder changed. This request took nothing. Close the letter and tap Refresh.");
       }
-      if(error||data?.revision!==revision+1||data.collection?.[c.id]!==count-1)throw Error();
+      if(error||data?.revision!==revision+1||data.pact?.given!==c.id||(data.collection?.[c.id]??0)!==count-1)throw Error();
+      const received=data.pact.received;
+      if(received!==null&&(byId(received)?.rarity!=="C"||state.collection[received]||data.collection[received]!==1))throw Error();
       result=data;
       install(data);
       render();
@@ -2239,18 +2297,25 @@ function exchange() {
       busy=false;
       $("pullBtn").disabled=false;
     }
-    if(!active(el))return toast("Cloud saved · "+c.num+" · "+(count-1)+" left");
-    submit.textContent="Cloud saved";
-    try{await escapeWithCard(el,c)}catch{/* Disabled animation cannot undo a confirmed save. */}
+    const prize=byId(result.pact.received);
+    if(!active(el))return toast("Gave "+c.num+(prize?" · Received "+prize.num:" · No card returned"));
+    submit.textContent="Deal sealed";submit.dataset.sealed="true";
+    try{await escapeWithCard(el,c,prize)}catch{/* The database has already saved the deal. */}
     if(!active(el))return;
     const end=scene(), row=node("div","fl-count"), label=node("div");
-    label.append(node("strong","",c.title),node("span","",count+" copies → "+result.collection[c.id]+" left"));
+    label.append(node("strong","",c.title),node("span","",count===1?"Last copy gone · Locked":count+" copies → "+(count-1)+" left"));
     row.append(picture(c),label,node("b","","−1"));
-    end.append(heading("✦  A note from Evelynn  ✦"),title("She took it and ran."),row,
-      node("div","fl-talk","“"+quips[Number(c.id.slice(1))-1]+"”"),text("Saved to your cloud binder."),
-      next("Back to my binder",closePanel));
+    end.append(heading("✦  A note from Evelynn  ✦"),title(prize?"A promise kept.":"She took it and ran."),row);
+    if(prize){
+      const reward=node("div","fl-count fl-win"), info=node("div");
+      info.append(node("strong","",prize.title),node("span","",prize.num+" · New common"));
+      reward.append(picture(prize),info,node("b","","+1"));
+      end.append(reward);
+    }
+    end.append(node("div","fl-talk",prize?"“You look surprised. I do keep my promises… occasionally.”":"“"+quips[Number(c.id.slice(1))-1]+"”"),
+      text("Saved to your cloud binder."),next("Back to my binder",closePanel));
   }
-  async function escapeWithCard(el,c){
+  async function escapeWithCard(el,c,prize){
     const cast=el.querySelector(".fl-cast"), card=el.querySelector(".fl-single"), line=el.querySelector(".fl-talk");
     $("panel").scrollTop=0;
     line.textContent="“Let me think about it…”";
@@ -2263,6 +2328,15 @@ function exchange() {
     }
     if(!active(el))return;
     card.style.visibility="hidden";
+    if(prize){
+      const gift=picture(prize);
+      cast.append(gift,node("span","fl-laugh","Voilà~"));
+      line.textContent="“A deal’s a deal, darling.”";
+      if(!move)return new Promise(resolve=>setTimeout(resolve,1050));
+
+      await gift.animate([{transform:"rotate(-12deg) scale(.3)",opacity:0},{transform:"rotate(10deg) scale(1)",opacity:1,offset:.5},{transform:"rotate(0deg) scale(1.22)",filter:"drop-shadow(0 0 18px #ffdb79)"}],{duration:1250,fill:"forwards"}).finished;
+      return;
+    }
     cast.append(picture(c),node("span","fl-laugh","Hehe~"));
     line.textContent="“I said MIGHT.”";
     if(!move)return new Promise(resolve=>setTimeout(resolve,1050));
@@ -2296,7 +2370,7 @@ function help() {
     text(
       "Discord saves your cloud binder. Daily petals and seasons use UTC. Sign in with the same account on any device. Browser saves and earlier codes are separate. Adults 18+ only.",
     ),
-    text("The Forbidden Letter is optional. Opening it costs nothing. Confirming an offer permanently gives away one spare common for no reward. Favorites and pins are protected."),
+    text("The Forbidden Letter is optional. You always give up one common, even your last copy. Each deal has a 1 in 3 chance to give you a different common you’re missing. Otherwise you receive nothing. Favorites and pins are safe."),
     button("View badges", badges),
   );
 }
