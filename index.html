@@ -921,7 +921,7 @@ footer a:hover { text-decoration: underline; }
 #recover[hidden]{display:none!important}
 #recover button{font-size:inherit}
 #entry [hidden],body [hidden]{display:none!important}
-</style></head>
+</style><style>.clip-error{width:max-content;max-width:94%;white-space:normal;text-align:center}</style></head>
 
 <body>
 <canvas id="sparkles" aria-hidden="true"></canvas>
@@ -1120,7 +1120,7 @@ const POOL = [
   { id: "s5",  num: "#33", rarity: "SR", type: "TASK",  emoji: "🎀", title: "Pink Tax Notice", desc: "Your next offering goes straight toward the Pink PC Build.", note: "Screenshot & show Evelynn if you're brave." },
 
   // ================= SSR (3 cards — 1%!) =================
-  { id: "x1",  num: "#34", rarity: "SSR", type: "VIDEO",  emoji: "👑", video: "abyssal-queen.mp4", image: "abyssal-queen.jpg", title: "Abyssal Queen", desc: "1% pull!! Ultra-rare portrait unlocked. You summoned the demoness herself.", note: "Your receipt is in SSR records. Keep it private." },
+  { id: "x1",  num: "#34", rarity: "SSR", type: "VIDEO",  emoji: "👑", video: "abyssal-queen.mp4", image: "abyssal-queen.jpg", title: "Abyssal Queen", desc: "You summoned the demoness herself.", note: "Your cloud draw unlocks this video automatically." },
   { id: "x2",  num: "#35", rarity: "SSR", type: "VIDEO",  emoji: "🎬", title: "Rare Video Loop", desc: "Jackpot ticket for an exclusive animated Evelynn video sent privately.", note: "Your receipt is in SSR records. Keep it private." },
   { id: "x3",  num: "#36", rarity: "SSR", type: "TICKET", emoji: "💌", title: "Secret Stash Drop", desc: "Jackpot ticket for an unseen exclusive HD drop sent straight to your DMs.", note: "Your receipt is in SSR records. Keep it private." }
 ];
@@ -1165,6 +1165,67 @@ function createCardImage(item, fallbackClass, fallbackContent) {
   return img;
 }
 
+function privatePortrait(item,art,archive) {
+  const still = createCardImage(item,"tcg-emoji",item.emoji);
+  art.append(still);
+  if(archive || !connected || !state?.ssrRecords?.some(r=>r.id==="x1")){
+    art.append(node("span","clip-error","Still preview · Cloud draw required for video"));
+    return;
+  }
+  const note=node("span","clip-error","Loading private video…");
+  note.setAttribute("role","status");
+  art.append(note);
+  const current=db;
+  async function playPrivate(){
+    let clip,src,watch;
+    function release(){
+      watch?.disconnect();
+      if(src){
+        clip.onerror=null;
+        clip.pause();
+        clip.removeAttribute("src");
+        clip.load();
+        URL.revokeObjectURL(src);
+        src=null;
+      }
+    }
+    function unavailable(){
+      release();
+      if(!art.isConnected)return;
+      clip?.remove();
+      if(!art.querySelector("img,.tcg-emoji"))art.prepend(createCardImage(item,"tcg-emoji",item.emoji));
+      note.textContent="Video unavailable · Reopen to retry";
+      art.append(note);
+    }
+    try{
+      const {data,error}=await current.storage.from("evelynn-vault").download(item.video,{},{
+        cache:"no-store",signal:AbortSignal.timeout(25000)
+      });
+      if(!connected || current!==db || !art.isConnected)return;
+      if(error || !data?.size || data.type.split(";")[0]!=="video/mp4")return unavailable();
+      clip=document.createElement("video");
+      clip.setAttribute("aria-label",item.title+" animated portrait");
+      clip.controls=true;
+      clip.muted=true;
+      clip.defaultMuted=true;
+      clip.playsInline=true;
+      clip.loop=true;
+      clip.autoplay=!lowMotion.matches;
+      clip.preload="metadata";
+      clip.poster=item.image;
+      clip.onerror=unavailable;
+      src=URL.createObjectURL(data);
+      clip.src=src;
+      art.querySelector("img,.tcg-emoji")?.remove();
+      note.remove();
+      art.prepend(clip);
+      watch=new MutationObserver(()=>{if(!clip.isConnected || !connected)release()});
+      watch.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+    }catch{unavailable()}
+  }
+  playPrivate();
+}
+
 function buildCardElement(item, badgeLabel = "") {
   const card = document.createElement("div");
   card.className = `tcg-card r-${item.rarity}`;
@@ -1181,26 +1242,7 @@ function buildCardElement(item, badgeLabel = "") {
   art.className = "tcg-art";
   if (item.video) {
     card.classList.add("motion-card");
-    const clip = document.createElement("video");
-    clip.setAttribute("aria-label", item.title + " animated portrait");
-    clip.controls = true;
-    clip.muted = true;
-    clip.defaultMuted = true;
-    clip.playsInline = true;
-    clip.loop = true;
-    clip.autoplay = !lowMotion.matches;
-    clip.preload = "metadata";
-    clip.poster = item.image;
-    clip.addEventListener("error", () => {
-      const still = createCardImage(item, "tcg-emoji", item.emoji);
-      clip.replaceWith(still);
-      const warning = document.createElement("span");
-      warning.className = "clip-error";
-      warning.textContent = "Video unavailable · still preview";
-      art.appendChild(warning);
-    }, { once: true });
-    clip.src = item.video;
-    art.appendChild(clip);
+    privatePortrait(item,art,badgeLabel==="Old binder");
   } else if (item.sprite !== undefined) {
     art.append(sprite(item));
   } else if (item.image) {
