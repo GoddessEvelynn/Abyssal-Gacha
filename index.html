@@ -921,7 +921,62 @@ footer a:hover { text-decoration: underline; }
 #recover[hidden]{display:none!important}
 #recover button{font-size:inherit}
 #entry [hidden],body [hidden]{display:none!important}
-</style><style>.clip-error{width:max-content;max-width:94%;white-space:normal;text-align:center}</style></head>
+</style><style>.clip-error{width:max-content;max-width:94%;white-space:normal;text-align:center}</style><style>
+/* Forbidden Letter */
+#letterBtn{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(125deg,#682867,#431b58);border:1px solid #ffc585b0;color:#ffe0ae;padding:6px 12px}
+#letterBtn:before{content:"✉";font:1.15rem/1.25 system-ui;color:#ffb7de;transform:rotate(-10deg)}
+#letterBtn:hover{background:#812b75}
+#panel.fl{overflow-x:hidden;background:radial-gradient(ellipse at 50% 24%,#64295d,#351643 52%,#1f0f33);width:min(508px,95vw)}
+.fl #content{padding:22px 16px 18px}
+.fl-scene{position:relative;isolation:isolate}
+.fl-scene:before{content:"";pointer-events:none;z-index:-1;position:absolute;inset:-14px;background:radial-gradient(circle,#ffdb9f99 1px,transparent 1.6px) 0 0/79px 71px,radial-gradient(circle,#ffade640 1px,transparent 1.6px) 5px 22px/40px 48px;mask-image:linear-gradient(90deg,#000,transparent 42%,#000)}
+.fl-kicker{display:block;color:#ffda96;font:900 .71rem Nunito;letter-spacing:.18em;text-transform:uppercase;margin:4px auto 9px}
+#content .fl-scene h3{font:600 clamp(1.65rem,6vw,2.15rem)/1.1 var(--head);color:#fff3fc;text-shadow:0 3px #521544}
+.fl .copy{max-width:365px;margin:10px auto;text-wrap:balance}
+.fl-art{width:min(96%,385px);display:block;margin:24px auto;filter:drop-shadow(0 10px 12px #18062670)}
+.fl-go{display:block;margin:15px auto 10px;min-height:50px;width:min(260px,99%);padding:10px 8px;border:1px solid #fff2f8;border-radius:15px;background:linear-gradient(#ffdaef,#ff98c5);box-shadow:0 4px #ae4785,0 9px 25px #ff80bb31;color:#471239;font:600 1.14rem var(--head)}
+.fl-go:hover{filter:brightness(1.08)}
+#flTempt{letter-spacing:.11em}
+.fl-exit{border:0;background:none;display:block;color:#f3d9ee;font-weight:800;padding:12px;margin:5px auto 0;min-height:44px}
+.fl-exit:hover{text-decoration:underline}
+.fl-cast{margin:0 auto;width:clamp(78px,15vh,126px);aspect-ratio:1;position:relative;z-index:2}
+.fl-face{position:absolute;inset:0;border-radius:50%;background:url("chibis.png") 100% 100% / 300% 200%;box-shadow:0 0 0 3px #381846,0 0 0 5px #f2c685,0 0 45px #ffabdf61}
+.fl-angry{background-position:50% 100%}
+.fl-name{display:inline-block;border-radius:25px;padding:4px 19px;font:600 .94rem var(--head);color:#4d1e43;background:#ffe1a8;position:relative;margin-top:-9px;z-index:3}
+.fl-talk{background:linear-gradient(160deg,#40204f,#29163b);border:1px solid #ffbedd50;border-radius:20px;margin:-10px auto 17px;padding:21px 13px 15px;color:#fff2f9;font:500 clamp(1.06rem,4.4vw,1.28rem)/1.3 var(--head);text-wrap:balance}
+.fl-options{display:flex;flex-wrap:wrap;gap:12px 8px;justify-content:center;margin:12px auto}
+.fl-card{display:flex;flex-direction:column;gap:5px;width:calc((100% - 16px)/3);min-width:93px;max-width:137px;align-items:center;background:linear-gradient(145deg,#f09fce,#924ca3 43%,#532c75);border-radius:13px;border:2px solid #ffdbb4;padding:5px 5px 9px;box-shadow:0 5px 14px #1c0a29aa;font:550 clamp(.85rem,3.5vw,1.02rem)/1.08 var(--head);color:white;overflow-wrap:anywhere;text-shadow:0 1px 3px #350d42}
+.fl-card small{color:#ffe8f2;font:800 .76rem Nunito;margin-top:auto}
+button.fl-card:hover{transform:translateY(-3px);border-color:white}
+.fl-picture{display:grid;place-items:center;width:100%;aspect-ratio:1;overflow:hidden;background:#3b1b4c;border-radius:9px;font-size:2.15rem}
+.fl-picture img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.fl-single{margin:8px auto 16px;width:122px;transform:rotate(-4deg)}
+.fl-warning{display:block;margin:8px auto;max-width:340px;color:#ffdda5;font-weight:850}
+.fl-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.fl-choices button{margin:0}
+.fl-count{display:flex;text-align:left;align-items:center;width:max-content;max-width:100%;margin:19px auto 16px;background:#170d2794;padding:12px 17px;gap:14px;border-radius:16px;border:1px solid #ffcaca55}
+.fl-count .fl-picture{width:64px;flex:none}
+.fl-count strong{font:550 1.13rem var(--head);display:block;margin-bottom:4px}
+.fl-count b{color:#ffb8d9;font:550 1.4rem var(--head)}
+.fl-cast .fl-picture{position:absolute;right:-13%;bottom:-4%;width:58%;transform:rotate(14deg);box-shadow:0 0 0 2px #ffdb9a}
+.fl-laugh{position:absolute;right:-42%;top:-7%;font:600 1.25rem var(--head);color:#ffe09b;transform:rotate(10deg)}
+.fl-spark{position:absolute;pointer-events:none;color:#ffe196;z-index:5;font-size:1.5rem}
+@media(prefers-reduced-motion:no-preference){.fl-art,.fl-face{animation:fl-float 3.3s ease-in-out infinite}}
+@keyframes fl-float{50%{transform:translateY(-6px) rotate(-1deg)}}
+@media(max-height:720px){.fl #content{padding-top:13px}.fl-talk{margin-bottom:10px}.fl-cast{width:76px}.fl-single{width:99px}.fl-art{max-width:306px}}
+.fl-picture{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.fl-picture img{min-width:0;min-height:0}
+@media(max-width:540px){
+  .book-head .summary:has(#letterBtn){width:100%;gap:7px;justify-content:space-between}
+  .summary:has(#letterBtn) h2{font-size:1.14rem}
+  .summary:has(#letterBtn) #bookProgress{font-size:.78rem;margin-right:auto}
+  #letterBtn{font-size:.73rem;padding:6px 8px;gap:5px}
+  .fl-options{gap:9px 7px}
+  .fl-card{min-width:82px}
+}
+@media(max-width:365px){#letterBtn{width:100%;justify-content:center}}
+</style>
+</head>
 
 <body>
 <canvas id="sparkles" aria-hidden="true"></canvas>
@@ -985,7 +1040,8 @@ footer a:hover { text-decoration: underline; }
   </main>
   <section class="book" id="binder">
     <div class="book-head">
-      <div class="summary"><h2>Card binder</h2><span id="bookProgress"></span></div>
+      <div class="summary"><h2>Card binder</h2><span id="bookProgress"></span>
+        <button class="soft" type="button" id="letterBtn">Forbidden Letter</button></div>
       <div class="bar">
         <button class="soft" id="profileBtn">♕ Showcase</button>
         <button class="soft" id="exchangeBtn">❀ Exchange</button>
@@ -1023,6 +1079,31 @@ footer a:hover { text-decoration: underline; }
   </div>
 </div>
 
+<template id="flArt"><svg class="fl-art" viewBox="0 0 510 260" role="img" aria-label="A purple envelope with little bat wings and a pink heart seal">
+<defs>
+<linearGradient id="lower" x2=".3" y2="1"><stop stop-color="#ac6bb6"/><stop offset="1" stop-color="#623379"/></linearGradient>
+<linearGradient id="flap" x2=".15" y2="1"><stop stop-color="#d7a1db"/><stop offset="1" stop-color="#8d519b"/></linearGradient>
+<linearGradient id="wax" x2=".28" y2="1"><stop stop-color="#ffb6ce"/><stop offset=".6" stop-color="#ed6299"/><stop offset="1" stop-color="#a61f62"/></linearGradient>
+<linearGradient id="bat" x2=".3" y2="1"><stop stop-color="#602e82"/><stop offset="1" stop-color="#170d31"/></linearGradient>
+<path id="wing" d="M148 115Q104 39 8 50Q50 70 25 116Q62 102 74 155Q105 133 133 173Z" fill="url(#bat)" stroke="#d493d8" stroke-width="3" stroke-linejoin="round"/>
+<g id="one"><use href="#wing"/><path d="M11 51Q86 51 130 135Q85 88 26 116M75 154Q81 108 122 129" fill="none" stroke="#9c5ab1" stroke-width="2"/><path fill="#ffe3a9" d="m47 82 2 8 7 3-7 2-2 8-2-8-7-2 7-3Z"/></g>
+<path id="spark" fill="#ffdc95" d="M0 -15Q1 -1 11 0Q1 1 0 15Q-1 1 -11 0Q-1 -1 0 -15Z"/>
+</defs>
+<use href="#one"/><use href="#one" transform="translate(510) scale(-1 1)"/>
+<g transform="rotate(-4 255 140)">
+<rect x="110" y="43" width="290" height="184" rx="14" fill="#56275f" stroke="#ffd798" stroke-width="4"/>
+<path d="M112 54L203 126L113 216Z M398 54L307 126L397 216Z" fill="#965496"/>
+<path d="M111 216L222 116Q255 91 288 116L399 216Q397 227 386 227H124Q113 227 111 216Z" fill="url(#lower)" stroke="#efb8d8" stroke-width="2"/>
+<path d="M114 53Q118 44 128 44H383Q397 44 398 54L275 149Q255 165 235 149Z" fill="url(#flap)" stroke="#ffdda1" stroke-width="3"/>
+<path d="M126 53L241 141Q255 153 270 141L385 53M127 215H383" fill="none" stroke="#f8d6a5" stroke-width="1.5"/>
+<g transform="translate(255 139)">
+<circle r="39" cy="5" fill="#50183d" opacity=".7"/>
+<path d="M-35 8Q-43 -4 -33 -20Q-30 -35 -12 -34Q1 -44 15 -34Q34 -34 35 -17Q46 -1 36 13Q33 30 15 34Q2 44 -15 35Q-34 32 -34 17Z" stroke="#ffb7bf" stroke-width="2" fill="url(#wax)"/>
+<circle r="28" fill="#b82e68" stroke="#ffd6b1" stroke-width="2"/>
+<path d="M0 18Q-26 -1 -16 -11Q-8 -19 0 -9Q9 -19 16 -11Q26 -1 0 18" fill="#ffe1a5"/></g>
+<use href="#spark" transform="translate(144 189) scale(.8)"/><use href="#spark" transform="translate(365 189) scale(.8)"/>
+</g>
+<use href="#spark" x="73" y="32"/><use href="#spark" x="425" y="198"/><use href="#spark" transform="translate(381,17) scale(.6)"/><use href="#spark" transform="translate(83,199) scale(.55)"/></svg></template>
 <dialog id="panel" aria-labelledby="panelHeading">
   <header><h2 id="panelHeading"></h2><button type="button" class="round" aria-label="Close" id="dismiss">×</button></header>
   <div id="content"></div>
@@ -2027,6 +2108,178 @@ function exchange() {
   select.onchange();
   body.append(select, go);
 }
+// The Forbidden Letter. All ownership changes are decided in PostgreSQL.
+(() => {
+  const quips = [
+    "Two little menaces in one binder? One of us had to go.",
+    "She gave me that look too. We’re going to get along just fine.",
+    "You gave me a card called Pathetic. I’m framing this.",
+    "Did you hear that sigh? That was your card getting comfortable in my pocket.",
+    "I’ve collected the air tax. You may breathe again.",
+    "You can keep the worm. I’m taking the card.",
+    "I have very particular tastes in trash, darling.",
+    "A reward? Now that really was wishful thinking.",
+    "Oh, look. Your aura just went down again.",
+    "I fell asleep waiting for you to ask for it back.",
+    "Your receipt? A tiny heart drawn on the back of an empty envelope.",
+    "Evelynn has read your message.",
+    "You were watching my horns. You should’ve been watching my hands.",
+    "Even a queen needs background characters.",
+    "Am I impressed? No. Am I keeping it? Obviously.",
+    "Just a pinch of salt. Perfect.",
+    "I’ll lay a little flower where your duplicate used to be.",
+    "You’re right. The door IS right there. Bye~"
+  ];
+  const eligible = c => c.rarity==="C" && /^c([1-9]|1[0-8])$/.test(c.id) &&
+    state.collection[c.id] >= 2 && !state.favorites.includes(c.id) && !state.pins.includes(c.id);
+  const exit = (label,fn=closePanel) => button(label,fn,"fl-exit");
+  const next = (label,fn) => button(label,fn,"fl-go");
+  const heading = s => node("div","fl-kicker",s);
+  const title = s => node("h3","",s);
+  function scene(){
+    const content=panel("The Forbidden Letter","fl");
+    const el=node("div","fl-scene");
+    el.setAttribute("aria-live","polite");
+    content.append(el);
+    return el;
+  }
+  function queen(el,line,angry=false){
+    const cast=node("div","fl-cast");
+    cast.append(node("span","fl-face"+(angry?" fl-angry":"")));
+    el.append(cast,node("div","fl-name","Evelynn"),node("div","fl-talk","“"+line+"”"));
+  }
+  function picture(c){
+    const box=node("span","fl-picture");
+    const img=createCardImage(c,"fl-fallback",c.emoji);
+    img.alt="";
+    box.append(img);
+    return box;
+  }
+  function tile(c,single=false){
+    const card=single?node("div","fl-card fl-single"):button("",()=>confirmGift(c),"fl-card");
+    card.dataset.spare=c.id;
+    card.append(picture(c),node("span","",c.title),node("small","",c.num+" · ×"+state.collection[c.id]));
+    return card;
+  }
+  function openLetter(){
+    if(!connected || busy || pulling)return toast("Wait for your binder to finish saving.");
+    const el=scene(), art=$("flArt").content.cloneNode(true);
+    const tempt=next("DO NOT CLICK",choose);
+    tempt.id="flTempt";
+    el.append(heading("A secret encounter"),title("For your eyes only"),
+      text("Someone slipped a letter into your binder."),art,tempt,exit("Leave it sealed"));
+  }
+  function decline(){
+    const el=scene();
+    queen(el,"Excuse me? You were supposed to fall for that.",true);
+    el.append(title("Nice try, Evelynn."),text("You kept every card."),next("Back to my binder",closePanel));
+  }
+  function choose(){
+    const el=scene(), options=POOL.filter(eligible);
+    if(!options.length){
+      queen(el,"You’ve left me absolutely nothing to steal. How rude.",true);
+      el.append(title("No spare commons"),text("Evelynn leaves your last copy, favorites and pinned cards alone."),next("Keep my cards",closePanel));
+      return;
+    }
+    queen(el,"It said DO NOT CLICK, darling. Pick a spare card. If I like it, I might give you something in return~");
+    const grid=node("div","fl-options");
+    grid.append(...options.map(c=>tile(c)));
+    el.append(heading("Choose a spare common"),text("Tap a card to preview. Favorites, pins and last copies are safe."),
+      exit("Keep my cards",decline),grid);
+  }
+  function confirmGift(c){
+    if(!eligible(c))return choose();
+    const revision=state.revision, count=state.collection[c.id];
+    const el=scene(), card=tile(c,true);
+    queen(el,"Oh, this one? You have exquisite taste.");
+    const submit=next("Give Evelynn 1 copy",()=>save(el,c,count,revision,submit));
+    submit.id="flGive";
+    // Prevent a double tap on a tile from accepting the next screen.
+    submit.disabled=true;
+    setTimeout(()=>{if (el.isConnected) submit.disabled=false},700);
+    const choices=node("div","fl-choices");
+    choices.append(exit("Choose again",choose),exit("Keep my cards",decline));
+    el.append(card,text("You have "+count+" copies. You’ll keep "+(count-1)+"."),
+      node("p","fl-warning","This permanently removes one copy from your cloud binder. There’s no reward."),submit,choices);
+  }
+  const active=el=>connected && $("panel").open && el.isConnected;
+  function fail(el,reason){
+    if(!active(el)){if(connected)toast(reason);return}
+    const end=scene();
+    end.append(title("Check your binder"),text(reason),next("Back to my binder",closePanel));
+  }
+  async function save(el,c,count,revision,submit){
+    if(!active(el)||submit.disabled)return;
+    if(busy||pulling||state.revision!==revision||!eligible(c)||state.collection[c.id]!==count)
+      return fail(el,"Your binder changed. Close the letter and refresh before choosing again.");
+    busy=true;
+    $("pullBtn").disabled=true;
+    $("sync").textContent="Saving…";
+    el.querySelectorAll("button").forEach(btn=>btn.disabled=true);
+    submit.textContent="Saving…";
+    let result;
+    try{
+      const {data,error}=await db.rpc("abyssal_letter",{p_revision:revision,p_card:c.id})
+        .abortSignal(AbortSignal.timeout(15000));
+      if(!connected)return;
+      if(error?.code==="42501"||error?.code==="PGRST301")return showError("Check your Discord sign-in to open your binder.");
+      if(error?.code==="P0001"||error?.code==="PGRST202"){
+        $("sync").textContent="Refresh needed";
+        return fail(el,error.code==="PGRST202"?"This encounter isn’t installed yet. Your cards are safe.":"Your binder changed. This request took nothing. Close the letter and tap Refresh.");
+      }
+      if(error||data?.revision!==revision+1||data.collection?.[c.id]!==count-1)throw Error();
+      result=data;
+      install(data);
+      render();
+      if(lastCard)refreshActions(lastCard);
+    }catch{
+      $("sync").textContent="Refresh needed";
+      return fail(el,"Couldn’t verify the save. Close the letter and tap Refresh to check "+c.num+" before trying again.");
+    }finally{
+      busy=false;
+      $("pullBtn").disabled=false;
+    }
+    if(!active(el))return toast("Cloud saved · "+c.num+" · "+(count-1)+" left");
+    submit.textContent="Cloud saved";
+    try{await escapeWithCard(el,c)}catch{/* Disabled animation cannot undo a confirmed save. */}
+    if(!active(el))return;
+    const end=scene(), row=node("div","fl-count"), label=node("div");
+    label.append(node("strong","",c.title),node("span","",count+" copies → "+result.collection[c.id]+" left"));
+    row.append(picture(c),label,node("b","","−1"));
+    end.append(heading("✦  A note from Evelynn  ✦"),title("She took it and ran."),row,
+      node("div","fl-talk","“"+quips[Number(c.id.slice(1))-1]+"”"),text("Saved to your cloud binder."),
+      next("Back to my binder",closePanel));
+  }
+  async function escapeWithCard(el,c){
+    const cast=el.querySelector(".fl-cast"), card=el.querySelector(".fl-single"), line=el.querySelector(".fl-talk");
+    $("panel").scrollTop=0;
+    line.textContent="“Let me think about it…”";
+    const move=!lowMotion.matches && !!cast.animate;
+    if(move){
+      const a=cast.getBoundingClientRect(),b=card.getBoundingClientRect();
+      await card.animate([{transform:"rotate(-4deg)"},{transform:"translateY(5px) rotate(4deg)",offset:.33},
+        {transform:"translate(40px,"+(a.top+a.height*.65-b.top-b.height/2)+"px) rotate(18deg) scale(.42)"}],
+        {duration:640,easing:"ease-in-out",fill:"forwards"}).finished;
+    }
+    if(!active(el))return;
+    card.style.visibility="hidden";
+    cast.append(picture(c),node("span","fl-laugh","Hehe~"));
+    line.textContent="“I said MIGHT.”";
+    if(!move)return new Promise(resolve=>setTimeout(resolve,1050));
+    for(let i=0;i<10;i++){
+      const star=node("span","fl-spark",i%2?"✦":"♥");
+      star.style.cssText="top:"+cast.clientHeight*.68+"px;left:"+(51+i*5)+"%";
+      star.setAttribute("aria-hidden","true");
+      el.append(star);
+      star.animate([{opacity:0},{opacity:1,offset:.28},{opacity:0,transform:"translate(-10px,-55px) rotate(60deg) scale(.3)"}],
+        {delay:480+i*48,duration:490,fill:"both"});
+    }
+    const frames=Array.from({length:15},(_,i)=>({transform:"translate("+(i<6?0:(el.clientWidth*.5+140)*Math.pow((i-5)/9,1.45))+"px,"+(i%2?-12:0)+"px) rotate("+(i%2?7:-5)+"deg)"}));
+    await cast.animate(frames,{duration:1420,fill:"forwards"}).finished;
+  }
+  $("letterBtn").onclick=openLetter;
+})();
+
 function help() {
   const b = panel("How to play");
   b.append(
@@ -2043,6 +2296,7 @@ function help() {
     text(
       "Discord saves your cloud binder. Daily petals and seasons use UTC. Sign in with the same account on any device. Browser saves and earlier codes are separate. Adults 18+ only.",
     ),
+    text("The Forbidden Letter is optional. Opening it costs nothing. Confirming an offer permanently gives away one spare common for no reward. Favorites and pins are protected."),
     button("View badges", badges),
   );
 }
